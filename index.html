@@ -483,20 +483,24 @@
 
             <!-- Step 2: Flight Route & Departure State -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-3">
-                <!-- Distance -->
+                <!-- Distance (5 km ~ 200 km with Direct Input & Slider) -->
                 <div class="bg-slate-900/80 p-3.5 rounded-2xl border border-slate-800">
-                    <label class="text-xs font-bold text-sky-300 mb-1.5 flex items-center justify-between">
+                    <div class="text-xs font-bold text-sky-300 mb-1.5 flex items-center justify-between gap-2">
                         <span class="flex items-center gap-1.5">
                             <span class="w-4 h-4 rounded-full bg-sky-500 text-slate-950 text-[10px] flex items-center justify-center font-black">2</span>
-                            목적지 거리
+                            목적지 거리 (5~200km)
                         </span>
-                        <span id="setup-dist-label" class="font-mono-hud text-sm font-extrabold text-white">5.0 km</span>
-                    </label>
-                    <input type="range" id="setup-distance" min="3" max="20" step="1" value="5" class="w-full my-2">
-                    <div class="flex justify-between text-[10px] text-slate-400 font-mono-hud">
-                        <span>3 km (단거리)</span>
-                        <span>10 km</span>
-                        <span>20 km (초장거리)</span>
+                        <div class="flex items-center gap-1">
+                            <input type="number" id="setup-distance-input" min="5" max="200" step="0.5" value="5" class="w-20 px-2 py-0.5 rounded-lg bg-slate-800 border border-sky-400/50 text-right font-mono-hud text-sm font-extrabold text-white focus:outline-none focus:border-sky-300">
+                            <span class="font-mono-hud text-xs font-bold text-sky-300">km</span>
+                        </div>
+                    </div>
+                    <input type="range" id="setup-distance" min="5" max="200" step="1" value="5" class="w-full my-2">
+                    <div class="flex justify-between gap-1 mt-1">
+                        <button type="button" class="dist-preset flex-1 py-0.5 text-[10px] rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-mono-hud cursor-pointer" data-km="5">5km</button>
+                        <button type="button" class="dist-preset flex-1 py-0.5 text-[10px] rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-mono-hud cursor-pointer" data-km="30">30km</button>
+                        <button type="button" class="dist-preset flex-1 py-0.5 text-[10px] rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-mono-hud cursor-pointer" data-km="100">100km</button>
+                        <button type="button" class="dist-preset flex-1 py-0.5 text-[10px] rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-mono-hud cursor-pointer" data-km="200">200km</button>
                     </div>
                 </div>
 
@@ -538,7 +542,7 @@
                         <button type="button" data-departure="approach" class="departure-card py-1.5 px-1 rounded-xl border-2 border-slate-700 bg-slate-800/70 hover:border-slate-500 text-center transition cursor-pointer">
                             <div class="text-xs">🛬</div>
                             <div class="text-[10px] font-bold text-slate-200">착륙 접근</div>
-                            <div class="text-[9px] text-slate-400">3.6km 공중</div>
+                            <div class="text-[9px] text-slate-400">4.1km 공중</div>
                         </button>
                     </div>
                 </div>
@@ -988,7 +992,7 @@
                 rollRate: 1.55,
                 yawRate: 0.95,
                 dragFactor: 0.00024,
-                maxSafeLandingVsi: 11.5,
+                maxSafeLandingVsi: 17.5,
                 bodyType: 'prop_single',
                 fuselageLen: 7.8,
                 fuselageRad: 0.68,
@@ -1010,7 +1014,7 @@
                 rollRate: 1.46,
                 yawRate: 0.88,
                 dragFactor: 0.00019,
-                maxSafeLandingVsi: 11.0,
+                maxSafeLandingVsi: 17.0,
                 bodyType: 'prop_twin',
                 fuselageLen: 9.2,
                 fuselageRad: 0.78,
@@ -1032,7 +1036,7 @@
                 rollRate: 1.24,
                 yawRate: 0.78,
                 dragFactor: 0.00017,
-                maxSafeLandingVsi: 10.6,
+                maxSafeLandingVsi: 16.5,
                 bodyType: 'turboprop',
                 fuselageLen: 13.8,
                 fuselageRad: 1.08,
@@ -1054,7 +1058,7 @@
                 rollRate: 1.38,
                 yawRate: 0.82,
                 dragFactor: 0.000125,
-                maxSafeLandingVsi: 10.2,
+                maxSafeLandingVsi: 16.0,
                 bodyType: 'bizjet',
                 fuselageLen: 14.6,
                 fuselageRad: 1.04,
@@ -1076,7 +1080,7 @@
                 rollRate: 1.24,
                 yawRate: 0.78,
                 dragFactor: 0.00015,
-                maxSafeLandingVsi: 10.2,
+                maxSafeLandingVsi: 16.0,
                 bodyType: 'narrow',
                 fuselageLen: 14.2,
                 fuselageRad: 1.15,
@@ -1098,7 +1102,7 @@
                 rollRate: 1.20,
                 yawRate: 0.74,
                 dragFactor: 0.00014,
-                maxSafeLandingVsi: 10.0,
+                maxSafeLandingVsi: 15.8,
                 bodyType: 'narrow',
                 fuselageLen: 15.4,
                 fuselageRad: 1.22,
@@ -1120,7 +1124,7 @@
                 rollRate: 1.20,
                 yawRate: 0.74,
                 dragFactor: 0.000135,
-                maxSafeLandingVsi: 10.0,
+                maxSafeLandingVsi: 15.8,
                 bodyType: 'narrow',
                 fuselageLen: 15.6,
                 fuselageRad: 1.24,
@@ -1142,7 +1146,7 @@
                 rollRate: 1.15,
                 yawRate: 0.70,
                 dragFactor: 0.00013,
-                maxSafeLandingVsi: 9.8,
+                maxSafeLandingVsi: 15.5,
                 bodyType: 'narrow',
                 fuselageLen: 17.2,
                 fuselageRad: 1.26,
@@ -1164,7 +1168,7 @@
                 rollRate: 1.06,
                 yawRate: 0.65,
                 dragFactor: 0.00012,
-                maxSafeLandingVsi: 9.6,
+                maxSafeLandingVsi: 15.2,
                 bodyType: 'wide',
                 fuselageLen: 20.5,
                 fuselageRad: 1.65,
@@ -1186,7 +1190,7 @@
                 rollRate: 1.08,
                 yawRate: 0.66,
                 dragFactor: 0.00011,
-                maxSafeLandingVsi: 9.6,
+                maxSafeLandingVsi: 15.2,
                 bodyType: 'wide',
                 fuselageLen: 20.8,
                 fuselageRad: 1.68,
@@ -1208,7 +1212,7 @@
                 rollRate: 1.04,
                 yawRate: 0.63,
                 dragFactor: 0.000112,
-                maxSafeLandingVsi: 9.4,
+                maxSafeLandingVsi: 15.0,
                 bodyType: 'wide',
                 fuselageLen: 22.4,
                 fuselageRad: 1.68,
@@ -1230,7 +1234,7 @@
                 rollRate: 1.00,
                 yawRate: 0.60,
                 dragFactor: 0.000105,
-                maxSafeLandingVsi: 9.4,
+                maxSafeLandingVsi: 15.0,
                 bodyType: 'wide',
                 fuselageLen: 23.4,
                 fuselageRad: 1.82,
@@ -1252,7 +1256,7 @@
                 rollRate: 0.92,
                 yawRate: 0.56,
                 dragFactor: 0.00010,
-                maxSafeLandingVsi: 9.2,
+                maxSafeLandingVsi: 14.8,
                 bodyType: 'jumbo747',
                 fuselageLen: 24.5,
                 fuselageRad: 1.92,
@@ -1274,7 +1278,7 @@
                 rollRate: 0.88,
                 yawRate: 0.54,
                 dragFactor: 0.000105,
-                maxSafeLandingVsi: 9.2,
+                maxSafeLandingVsi: 14.8,
                 bodyType: 'super380',
                 fuselageLen: 24.0,
                 fuselageRad: 2.15,
@@ -1296,7 +1300,7 @@
                 rollRate: 1.32,
                 yawRate: 0.72,
                 dragFactor: 0.000078,
-                maxSafeLandingVsi: 9.6,
+                maxSafeLandingVsi: 15.2,
                 bodyType: 'supersonic',
                 fuselageLen: 25.5,
                 fuselageRad: 1.18,
@@ -1365,9 +1369,9 @@
         };
 
         const WEATHER_PRESETS = {
-            clear: { label: '맑음', fogDensity: 0.000055, turbulence: 0.0, isStorm: false },
-            mist: { label: '짙은 안개', fogDensity: 0.00034, turbulence: 0.08, isStorm: false },
-            storm: { label: '폭풍우', fogDensity: 0.00024, turbulence: 0.35, isStorm: true }
+            clear: { label: '맑음', fogDensity: 0.000032, turbulence: 0.0, isStorm: false },
+            mist: { label: '짙은 안개', fogDensity: 0.00028, turbulence: 0.08, isStorm: false },
+            storm: { label: '폭풍우', fogDensity: 0.00021, turbulence: 0.35, isStorm: true }
         };
 
         const TERRAIN_PRESETS = {
@@ -1391,9 +1395,9 @@
         };
 
         const DIFFICULTY_PRESETS = {
-            assist: { label: '비행보조', assistOn: true, vsiToleranceMult: 1.15, scoreMult: 1.0 },
-            standard: { label: '표준', assistOn: true, vsiToleranceMult: 0.85, scoreMult: 1.2 },
-            hardcore: { label: '리얼', assistOn: false, vsiToleranceMult: 0.65, scoreMult: 1.5 }
+            assist: { label: '비행보조', assistOn: true, vsiToleranceMult: 1.35, scoreMult: 1.0 },
+            standard: { label: '표준', assistOn: true, vsiToleranceMult: 1.1, scoreMult: 1.2 },
+            hardcore: { label: '리얼', assistOn: false, vsiToleranceMult: 0.88, scoreMult: 1.5 }
         };
 
         // ==========================================
@@ -1459,20 +1463,22 @@
         };
 
         function getGroundHeightAt(x, z) {
-            // Check departure airport platform
-            if (Math.abs(x - state.startRunway.x) <= (state.startRunway.width + 40) * 0.55 &&
-                Math.abs(z - state.startRunway.z) <= (state.startRunway.length + 80) * 0.55) {
+            // Check departure airport platform (including parallel taxiway & apron on +X side)
+            const sHalfW = state.startRunway.width / 2;
+            const sHalfL = state.startRunway.length / 2 + 45;
+            if (x >= -(sHalfW + 24) && x <= (sHalfW + 165) && Math.abs(z - state.startRunway.z) <= sHalfL) {
                 return AIRPORT_ELEVATION;
             }
-            // Check destination airport platform
+            // Check destination airport platform (including parallel taxiway & terminal apron)
             const relX = x - state.destRunway.x;
             const relZ = z - state.destRunway.z;
             const cosH = Math.cos(-state.destRunway.headingRad);
             const sinH = Math.sin(-state.destRunway.headingRad);
             const localX = relX * cosH - relZ * sinH;
             const localZ = relX * sinH + relZ * cosH;
-            if (Math.abs(localX) <= (state.destRunway.width + 40) * 0.55 &&
-                Math.abs(localZ) <= (state.destRunway.length + 80) * 0.55) {
+            const dHalfW = state.destRunway.width / 2;
+            const dHalfL = state.destRunway.length / 2 + 45;
+            if (localX >= -(dHalfW + 26) && localX <= (dHalfW + 175) && Math.abs(localZ) <= dHalfL) {
                 return AIRPORT_ELEVATION;
             }
             return TERRAIN_SURFACE_Y;
@@ -1619,9 +1625,9 @@
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
         const scene = new THREE.Scene();
-        scene.fog = new THREE.FogExp2(0x93c5fd, 0.000055);
+        scene.fog = new THREE.FogExp2(0x93c5fd, 0.000032);
 
-        const camera = new THREE.PerspectiveCamera(62, Math.max(1, window.innerWidth) / Math.max(1, window.innerHeight), 1.2, 45000);
+        const camera = new THREE.PerspectiveCamera(62, Math.max(1, window.innerWidth) / Math.max(1, window.innerHeight), 1.2, 260000);
 
         const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x365314, 0.9);
         scene.add(hemiLight);
@@ -1631,7 +1637,7 @@
         scene.add(sunLight);
 
         // Vertex-Colored Atmospheric Skydome (100% WebGL Compatible)
-        const skyGeo = new THREE.SphereGeometry(28000, 24, 16);
+        const skyGeo = new THREE.SphereGeometry(180000, 24, 16);
         const skyPosAttr = skyGeo.attributes.position;
         const skyColors = new Float32Array(skyPosAttr.count * 3);
         skyGeo.setAttribute('color', new THREE.BufferAttribute(skyColors, 3));
@@ -1650,14 +1656,14 @@
         for (let i = 0; i < starCount; i++) {
             const theta = Math.random() * Math.PI * 2;
             const phi = Math.acos(Math.random() * 0.92 + 0.05);
-            const r = 25500;
+            const r = 165000;
             starPositions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
             starPositions[i * 3 + 1] = r * Math.cos(phi);
             starPositions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
         }
         const starGeo = new THREE.BufferGeometry();
         starGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
-        const starMat = new THREE.PointsMaterial({ color: 0xffffff, size: 65, transparent: true, opacity: 0.0, fog: false });
+        const starMat = new THREE.PointsMaterial({ color: 0xffffff, size: 420, transparent: true, opacity: 0.0, fog: false });
         const starPoints = new THREE.Points(starGeo, starMat);
         scene.add(starPoints);
 
@@ -1667,7 +1673,7 @@
             const pos = skyGeo.attributes.position;
             const col = skyGeo.attributes.color;
             for (let i = 0; i < pos.count; i++) {
-                const yNorm = THREE.MathUtils.clamp(pos.getY(i) / 28000, 0, 1);
+                const yNorm = THREE.MathUtils.clamp(pos.getY(i) / 180000, 0, 1);
                 const t = Math.pow(yNorm, 0.55);
                 col.setXYZ(
                     i,
@@ -1693,7 +1699,7 @@
         }
 
         // ==========================================
-        // 5. WORLD, RUNWAYS, PAPI/ALSF & WEATHER
+        // 5. WORLD, REALISTIC AIRPORTS, PAPI/ALSF & WEATHER
         // ==========================================
         const worldGroup = new THREE.Group();
         scene.add(worldGroup);
@@ -1702,6 +1708,7 @@
             papiLights: [],
             alsfLights: [],
             turbines: [],
+            radars: [],
             balloons: [],
             windsock: null,
             rainPoints: null,
@@ -1743,23 +1750,115 @@
             const texture = new THREE.CanvasTexture(texCanvas);
             texture.wrapS = THREE.RepeatWrapping;
             texture.wrapT = THREE.RepeatWrapping;
-            texture.repeat.set(90, 90);
+            texture.repeat.set(600, 600);
             return texture;
         }
 
-        function createRunwayAssembly(width, length, isDestination) {
+        function createRunwayNumberTexture(numStr) {
+            const c = document.createElement('canvas');
+            c.width = 256;
+            c.height = 256;
+            const ctx = c.getContext('2d');
+            ctx.clearRect(0, 0, 256, 256);
+            ctx.fillStyle = '#f8fafc';
+            ctx.font = '900 138px "JetBrains Mono", monospace';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(numStr, 128, 136);
+            const tex = new THREE.CanvasTexture(c);
+            return tex;
+        }
+
+        function createAirportSignTexture(textStr) {
+            const c = document.createElement('canvas');
+            c.width = 512;
+            c.height = 96;
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(0, 0, 512, 96);
+            ctx.strokeStyle = '#38bdf8';
+            ctx.lineWidth = 6;
+            ctx.strokeRect(4, 4, 504, 88);
+            ctx.fillStyle = '#f8fafc';
+            ctx.font = '900 44px "Inter", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(textStr, 256, 50);
+            return new THREE.CanvasTexture(c);
+        }
+
+        function createParkedAirlinerMesh() {
+            const jet = new THREE.Group();
+            const whiteMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.35, metalness: 0.25 });
+            const blueMat = new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.35 });
+            const darkMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.6 });
+
+            const body = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.35, 22, 14), whiteMat);
+            body.rotation.x = Math.PI / 2;
+            body.position.y = 2.4;
+            jet.add(body);
+
+            const nose = new THREE.Mesh(new THREE.SphereGeometry(1.45, 12, 10), blueMat);
+            nose.scale.set(1, 0.9, 1.6);
+            nose.position.set(0, 2.35, -11);
+            jet.add(nose);
+
+            const wing = new THREE.Mesh(new THREE.BoxGeometry(24, 0.28, 3.4), whiteMat);
+            wing.position.set(0, 2.1, 0.5);
+            jet.add(wing);
+
+            const tail = new THREE.Mesh(new THREE.BoxGeometry(0.28, 4.6, 2.8), blueMat);
+            tail.position.set(0, 5.2, 9.2);
+            tail.rotation.x = -0.25;
+            jet.add(tail);
+
+            const hStab = new THREE.Mesh(new THREE.BoxGeometry(8.2, 0.2, 1.6), whiteMat);
+            hStab.position.set(0, 3.0, 9.8);
+            jet.add(hStab);
+
+            [-4.8, 4.8].forEach(ex => {
+                const eng = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.6, 2.2, 10), darkMat);
+                eng.rotation.x = Math.PI / 2;
+                eng.position.set(ex, 1.5, -0.5);
+                jet.add(eng);
+            });
+
+            return jet;
+        }
+
+        function createRunwayAssembly(width, length, isDestination, headingDeg = 0) {
             const rwyGroup = new THREE.Group();
             const deckY = AIRPORT_ELEVATION;
 
-            // Solid Raised Airfield Embankment / Foundation Platform above Ground (Prevents Z-fighting)
+            // Asymmetric Raised Airfield Foundation Platform (covers Runway + Taxiway + Apron + Terminal)
+            const leftMargin = 26;
+            const rightFacilityWidth = isDestination ? 175 : 165;
+            const totalPlatformW = width + leftMargin + rightFacilityWidth;
+            const platformCenterX = (rightFacilityWidth - leftMargin) / 2;
+
             const foundation = new THREE.Mesh(
-                new THREE.BoxGeometry(width + 38, deckY, length + 80),
-                new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.92 })
+                new THREE.BoxGeometry(totalPlatformW, deckY, length + 90),
+                new THREE.MeshStandardMaterial({ color: 0x3f4c5e, roughness: 0.92 })
             );
-            foundation.position.y = deckY / 2;
+            foundation.position.set(platformCenterX, deckY / 2, 0);
             rwyGroup.add(foundation);
 
-            // Shoulder Pad
+            // Airport Grass Infield Carpet on the Platform
+            const airfieldGrass = new THREE.Mesh(
+                new THREE.PlaneGeometry(totalPlatformW - 6, length + 82),
+                new THREE.MeshStandardMaterial({
+                    color: state.terrainType === 'desert' ? 0xb45309 : (state.terrainType === 'alpine' ? 0x94a3b8 : 0x2f5e2a),
+                    roughness: 0.95,
+                    polygonOffset: true,
+                    polygonOffsetFactor: -0.5,
+                    polygonOffsetUnits: -1
+                })
+            );
+            airfieldGrass.rotation.x = -Math.PI / 2;
+            airfieldGrass.position.set(platformCenterX, deckY + 0.01, 0);
+            rwyGroup.add(airfieldGrass);
+
+            // Runway Shoulder Pad
             const shoulder = new THREE.Mesh(
                 new THREE.PlaneGeometry(width + 14, length + 36),
                 new THREE.MeshStandardMaterial({
@@ -1771,10 +1870,10 @@
                 })
             );
             shoulder.rotation.x = -Math.PI / 2;
-            shoulder.position.y = deckY + 0.02;
+            shoulder.position.y = deckY + 0.025;
             rwyGroup.add(shoulder);
 
-            // Asphalt Surface
+            // Main Runway Asphalt Surface
             const asphalt = new THREE.Mesh(
                 new THREE.PlaneGeometry(width, length),
                 new THREE.MeshStandardMaterial({
@@ -1795,8 +1894,19 @@
                 polygonOffsetFactor: -3,
                 polygonOffsetUnits: -6
             });
+            const yellowMat = new THREE.MeshBasicMaterial({
+                color: 0xfacc15,
+                polygonOffset: true,
+                polygonOffsetFactor: -3,
+                polygonOffsetUnits: -6
+            });
 
-            // Threshold Piano Keys (Both Ends)
+            // Runway Threshold Piano Keys, Runway Numbers, Aiming Point & Touchdown Zone Markings
+            const rwyNumApproach = Math.round(((headingDeg % 360) || 360) / 10);
+            const rwyNumOpposite = ((rwyNumApproach + 17) % 36) + 1;
+            const numStrApproach = String(rwyNumApproach === 0 ? 36 : rwyNumApproach).padStart(2, '0');
+            const numStrOpposite = String(rwyNumOpposite).padStart(2, '0');
+
             [-1, 1].forEach(endSign => {
                 const zBase = endSign * (length / 2 - 22);
                 const stripeCount = Math.floor(width / 4.2);
@@ -1807,17 +1917,54 @@
                     keyMesh.position.set(offset, deckY + 0.09, zBase);
                     rwyGroup.add(keyMesh);
                 }
+
+                // Painted Runway Number Decal
+                const numTex = createRunwayNumberTexture(endSign === 1 ? numStrApproach : numStrOpposite);
+                const numMat = new THREE.MeshBasicMaterial({
+                    map: numTex,
+                    transparent: true,
+                    polygonOffset: true,
+                    polygonOffsetFactor: -4,
+                    polygonOffsetUnits: -8
+                });
+                const numPlane = new THREE.Mesh(new THREE.PlaneGeometry(16, 18), numMat);
+                numPlane.rotation.x = -Math.PI / 2;
+                if (endSign === -1) numPlane.rotation.z = Math.PI;
+                numPlane.position.set(0, deckY + 0.1, endSign * (length / 2 - 54));
+                rwyGroup.add(numPlane);
+
+                // Broad White Aiming Point Bars (1000-ft Markers)
+                [-width * 0.24, width * 0.24].forEach(ax => {
+                    const aimBar = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 34), whiteMat);
+                    aimBar.rotation.x = -Math.PI / 2;
+                    aimBar.position.set(ax, deckY + 0.09, endSign * (length / 2 - 190));
+                    rwyGroup.add(aimBar);
+                });
+
+                // Touchdown Zone (TDZ) Pairs of White Stripes
+                [105, 145, 245, 295].forEach((distFromEnd, idx) => {
+                    const barsPerSide = idx < 2 ? 2 : 1;
+                    for (let b = 0; b < barsPerSide; b++) {
+                        [-1, 1].forEach(side => {
+                            const bx = side * (width * 0.18 + b * 3.2);
+                            const tdzBar = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 18), whiteMat);
+                            tdzBar.rotation.x = -Math.PI / 2;
+                            tdzBar.position.set(bx, deckY + 0.09, endSign * (length / 2 - distFromEnd));
+                            rwyGroup.add(tdzBar);
+                        });
+                    }
+                });
             });
 
             // Centerline Dashes
-            for (let z = -length / 2 + 52; z <= length / 2 - 52; z += 36) {
+            for (let z = -length / 2 + 80; z <= length / 2 - 80; z += 36) {
                 const dash = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 18), whiteMat);
                 dash.rotation.x = -Math.PI / 2;
                 dash.position.set(0, deckY + 0.09, z);
                 rwyGroup.add(dash);
             }
 
-            // Edge Lights
+            // Runway Edge Lights
             const edgeLightMat = new THREE.MeshBasicMaterial({ color: 0xfef9c3 });
             const edgeGeo = new THREE.BoxGeometry(0.65, 0.55, 0.65);
             for (let z = -length / 2 + 10; z <= length / 2 - 10; z += 42) {
@@ -1841,28 +1988,244 @@
                 rwyGroup.add(endL);
             }
 
-            // Control Tower & Windsock
-            const towerX = width / 2 + 34;
-            const towerBase = new THREE.Mesh(
-                new THREE.CylinderGeometry(4.5, 6.2, 26, 12),
-                new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.6 })
+            // =========================================================
+            // PARALLEL TAXIWAY, EXIT TAXIWAYS, APRON & TERMINAL COMPLEX
+            // =========================================================
+            const taxiX = width / 2 + 34;
+            const taxiW = 16;
+            const taxiLen = length - 90;
+            const taxiAsphaltMat = new THREE.MeshStandardMaterial({
+                color: 0x273549,
+                roughness: 0.88,
+                polygonOffset: true,
+                polygonOffsetFactor: -1.5,
+                polygonOffsetUnits: -3
+            });
+
+            // Parallel Taxiway Strip
+            const parallelTaxi = new THREE.Mesh(new THREE.PlaneGeometry(taxiW, taxiLen), taxiAsphaltMat);
+            parallelTaxi.rotation.x = -Math.PI / 2;
+            parallelTaxi.position.set(taxiX, deckY + 0.04, 0);
+            rwyGroup.add(parallelTaxi);
+
+            // Yellow Taxiway Centerline
+            const taxiCenterLine = new THREE.Mesh(new THREE.PlaneGeometry(0.6, taxiLen - 16), yellowMat);
+            taxiCenterLine.rotation.x = -Math.PI / 2;
+            taxiCenterLine.position.set(taxiX, deckY + 0.07, 0);
+            rwyGroup.add(taxiCenterLine);
+
+            // Blue Taxiway Edge Lights
+            const blueTaxiLightMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+            const taxiLightGeo = new THREE.BoxGeometry(0.45, 0.45, 0.45);
+            for (let tz = -taxiLen / 2 + 20; tz <= taxiLen / 2 - 20; tz += 55) {
+                [taxiX - taxiW / 2 - 0.8, taxiX + taxiW / 2 + 0.8].forEach(tx => {
+                    const tLight = new THREE.Mesh(taxiLightGeo, blueTaxiLightMat);
+                    tLight.position.set(tx, deckY + 0.24, tz);
+                    rwyGroup.add(tLight);
+                });
+            }
+
+            // Connector Taxiways linking Runway and Parallel Taxiway
+            const connZList = [-length * 0.42, -length * 0.14, length * 0.14, length * 0.42];
+            const connW = taxiX - width / 2;
+            connZList.forEach(cz => {
+                const conn = new THREE.Mesh(new THREE.PlaneGeometry(connW, 15), taxiAsphaltMat);
+                conn.rotation.x = -Math.PI / 2;
+                conn.position.set(width / 2 + connW / 2, deckY + 0.04, cz);
+                rwyGroup.add(conn);
+
+                const connYellow = new THREE.Mesh(new THREE.PlaneGeometry(connW, 0.55), yellowMat);
+                connYellow.rotation.x = -Math.PI / 2;
+                connYellow.position.set(width / 2 + connW / 2, deckY + 0.07, cz);
+                rwyGroup.add(connYellow);
+            });
+
+            // Airport Apron / Tarmac Ramp (Aircraft Parking Stands)
+            const apronW = 66;
+            const apronLen = isDestination ? 560 : 340;
+            const apronX = taxiX + taxiW / 2 + apronW / 2;
+            const apronZ = isDestination ? 80 : 40;
+            const apronMesh = new THREE.Mesh(
+                new THREE.PlaneGeometry(apronW, apronLen),
+                new THREE.MeshStandardMaterial({
+                    color: 0x3b4759,
+                    roughness: 0.86,
+                    polygonOffset: true,
+                    polygonOffsetFactor: -1.2,
+                    polygonOffsetUnits: -2.5
+                })
             );
-            towerBase.position.set(towerX, deckY + 13, 0);
+            apronMesh.rotation.x = -Math.PI / 2;
+            apronMesh.position.set(apronX, deckY + 0.035, apronZ);
+            rwyGroup.add(apronMesh);
+
+            // Modern International Passenger Terminal Building
+            const termW = 34;
+            const termH = isDestination ? 22 : 16;
+            const termLen = isDestination ? 440 : 250;
+            const termX = apronX + apronW / 2 + termW / 2 - 2;
+
+            const terminalBody = new THREE.Mesh(
+                new THREE.BoxGeometry(termW, termH, termLen),
+                new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.35, metalness: 0.35 })
+            );
+            terminalBody.position.set(termX, deckY + termH / 2, apronZ);
+            rwyGroup.add(terminalBody);
+
+            // Sweeping Terminal Roof Overhang
+            const terminalRoof = new THREE.Mesh(
+                new THREE.BoxGeometry(termW + 10, 2.2, termLen + 14),
+                new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.4, metalness: 0.6 })
+            );
+            terminalRoof.position.set(termX - 2, deckY + termH + 1.1, apronZ);
+            rwyGroup.add(terminalRoof);
+
+            // Illuminated Panoramic Terminal Glass Curtain Wall (Facing Runway)
+            const termGlassMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+            animatedWorldItems.cityWindows.push(termGlassMat);
+            const terminalGlass = new THREE.Mesh(
+                new THREE.PlaneGeometry(termLen - 16, termH * 0.68),
+                termGlassMat
+            );
+            terminalGlass.rotation.y = -Math.PI / 2;
+            terminalGlass.position.set(termX - termW / 2 - 0.15, deckY + termH * 0.52, apronZ);
+            rwyGroup.add(terminalGlass);
+
+            // Terminal Rooftop Airport Signboard
+            const signTex = createAirportSignTexture(isDestination ? 'FLY VENTURE INTL' : 'DEPARTURE TERMINAL');
+            const signMesh = new THREE.Mesh(
+                new THREE.PlaneGeometry(54, 10),
+                new THREE.MeshBasicMaterial({ map: signTex })
+            );
+            signMesh.rotation.y = -Math.PI / 2;
+            signMesh.position.set(termX - termW / 2 - 2.2, deckY + termH + 7.2, apronZ);
+            rwyGroup.add(signMesh);
+
+            // Passenger Boarding Jet Bridges & Parked Airliners at Gates
+            const gateOffsets = isDestination ? [-155, -55, 55, 155] : [-65, 65];
+            const bridgeMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.4, metalness: 0.45 });
+            gateOffsets.forEach((gz, idx) => {
+                const gateZ = apronZ + gz;
+
+                // Yellow Parking Lead-in Line on Apron
+                const gateLine = new THREE.Mesh(new THREE.PlaneGeometry(36, 0.55), yellowMat);
+                gateLine.rotation.x = -Math.PI / 2;
+                gateLine.position.set(apronX - 8, deckY + 0.06, gateZ);
+                rwyGroup.add(gateLine);
+
+                // Jet Bridge Tunnel extending from Terminal to Apron
+                const bridge = new THREE.Mesh(new THREE.BoxGeometry(20, 2.6, 2.4), bridgeMat);
+                bridge.position.set(termX - termW / 2 - 9.5, deckY + 5.2, gateZ - 4);
+                bridge.rotation.y = 0.18;
+                rwyGroup.add(bridge);
+
+                // Jet Bridge Support Pillar
+                const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.55, 5.2, 8), bridgeMat);
+                pillar.position.set(termX - termW / 2 - 16, deckY + 2.6, gateZ - 5.2);
+                rwyGroup.add(pillar);
+
+                // Parked Static Airliner at alternating gates
+                if (idx % 2 === 0) {
+                    const parkedPlane = createParkedAirlinerMesh();
+                    parkedPlane.position.set(apronX - 6, deckY, gateZ + 2);
+                    parkedPlane.rotation.y = -Math.PI / 2;
+                    rwyGroup.add(parkedPlane);
+                }
+            });
+
+            // Tall Airport Control Tower Complex
+            const towerX = termX - 4;
+            const towerZ = apronZ + termLen / 2 + 34;
+            const shaftH = isDestination ? 36 : 28;
+
+            const towerBase = new THREE.Mesh(
+                new THREE.CylinderGeometry(4.4, 6.4, shaftH, 12),
+                new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.5 })
+            );
+            towerBase.position.set(towerX, deckY + shaftH / 2, towerZ);
             rwyGroup.add(towerBase);
 
             const towerCab = new THREE.Mesh(
-                new THREE.CylinderGeometry(7.2, 5.4, 5.5, 12),
-                new THREE.MeshStandardMaterial({ color: 0x0ea5e9, roughness: 0.2, metalness: 0.6 })
+                new THREE.CylinderGeometry(7.8, 5.4, 6.2, 12),
+                new THREE.MeshStandardMaterial({ color: 0x0ea5e9, roughness: 0.18, metalness: 0.7 })
             );
-            towerCab.position.set(towerX, deckY + 28.5, 0);
+            towerCab.position.set(towerX, deckY + shaftH + 3.1, towerZ);
             rwyGroup.add(towerCab);
 
+            const towerRoof = new THREE.Mesh(
+                new THREE.CylinderGeometry(8.5, 8.2, 1.2, 12),
+                new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.4 })
+            );
+            towerRoof.position.set(towerX, deckY + shaftH + 6.8, towerZ);
+            rwyGroup.add(towerRoof);
+
             const beacon = new THREE.Mesh(
-                new THREE.SphereGeometry(0.9, 8, 8),
+                new THREE.SphereGeometry(0.95, 8, 8),
                 new THREE.MeshBasicMaterial({ color: 0xef4444 })
             );
-            beacon.position.set(towerX, deckY + 32.2, 0);
+            beacon.position.set(towerX, deckY + shaftH + 9.2, towerZ);
             rwyGroup.add(beacon);
+
+            // Maintenance Hangars, Aviation Fuel Tanks & Surveillance Radar Tower
+            const hangarBaseZ = -length * 0.28;
+            const hangarCount = isDestination ? 2 : 1;
+            for (let h = 0; h < hangarCount; h++) {
+                const hz = hangarBaseZ - h * 74;
+                const hx = apronX + 18;
+                const hangarW = 46;
+                const hangarLen = 54;
+                const hangarH = 18;
+
+                const hangarBody = new THREE.Mesh(
+                    new THREE.BoxGeometry(hangarW, hangarH * 0.65, hangarLen),
+                    new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.65, metalness: 0.4 })
+                );
+                hangarBody.position.set(hx, deckY + hangarH * 0.325, hz);
+                rwyGroup.add(hangarBody);
+
+                const hangarArch = new THREE.Mesh(
+                    new THREE.CylinderGeometry(hangarLen / 2, hangarLen / 2, hangarW, 16, 1, false, 0, Math.PI),
+                    new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.5, metalness: 0.45 })
+                );
+                hangarArch.rotation.z = Math.PI / 2;
+                hangarArch.position.set(hx, deckY + hangarH * 0.65, hz);
+                rwyGroup.add(hangarArch);
+
+                // Hangar Door Stripe
+                const hangarDoor = new THREE.Mesh(
+                    new THREE.PlaneGeometry(hangarLen - 8, hangarH * 0.58),
+                    new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.7 })
+                );
+                hangarDoor.rotation.y = -Math.PI / 2;
+                hangarDoor.position.set(hx - hangarW / 2 - 0.15, deckY + hangarH * 0.3, hz);
+                rwyGroup.add(hangarDoor);
+            }
+
+            // White Cylindrical Aviation Fuel Tanks
+            for (let f = 0; f < 3; f++) {
+                const tank = new THREE.Mesh(
+                    new THREE.CylinderGeometry(4.8, 4.8, 10, 14),
+                    new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.4 })
+                );
+                tank.position.set(apronX + 34, deckY + 5, hangarBaseZ + 62 + f * 15);
+                rwyGroup.add(tank);
+            }
+
+            // Airport Surveillance Radar (ASR) Tower with Rotating Radar Dish
+            const radarTower = new THREE.Mesh(
+                new THREE.BoxGeometry(4.2, 18, 4.2),
+                new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.5 })
+            );
+            radarTower.position.set(towerX + 18, deckY + 9, towerZ + 38);
+            rwyGroup.add(radarTower);
+
+            const radarDish = new THREE.Mesh(
+                new THREE.BoxGeometry(11, 2.4, 1.2),
+                new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.35 })
+            );
+            radarDish.position.set(towerX + 18, deckY + 19.5, towerZ + 38);
+            rwyGroup.add(radarDish);
+            animatedWorldItems.radars.push(radarDish);
 
             if (isDestination) {
                 // 4 PAPI Lights (Precision Approach Path Indicator) on Left Side of Approach Threshold (+Z)
@@ -1925,7 +2288,7 @@
             starMat.opacity = wPreset.isStorm ? 0 : tPreset.starOpacity;
 
             animatedWorldItems.cityWindows.forEach(mat => {
-                mat.color.setHex(tPreset.cityGlow > 0.2 ? 0xfef08a : 0x334155);
+                mat.color.setHex(tPreset.cityGlow > 0.2 ? 0xfef08a : 0x38bdf8);
             });
 
             state.windDirDeg = state.setupWindDirDeg;
@@ -1940,15 +2303,16 @@
             animatedWorldItems.papiLights = [];
             animatedWorldItems.alsfLights = [];
             animatedWorldItems.turbines = [];
+            animatedWorldItems.radars = [];
             animatedWorldItems.balloons = [];
             animatedWorldItems.windsock = null;
             animatedWorldItems.rainPoints = null;
             animatedWorldItems.cityWindows = [];
 
-            // Ground Plane
+            // Expanded Ground Plane (500 km x 500 km to cover flights up to 200 km)
             const groundTex = createTerrainTexture(state.terrainType);
             const groundMesh = new THREE.Mesh(
-                new THREE.PlaneGeometry(70000, 70000),
+                new THREE.PlaneGeometry(500000, 500000),
                 new THREE.MeshStandardMaterial({ map: groundTex, roughness: 0.92, metalness: state.terrainType === 'coastal' ? 0.25 : 0.04 })
             );
             groundMesh.rotation.x = -Math.PI / 2;
@@ -1967,48 +2331,68 @@
                 length: 3400
             };
 
-            const startRwyMesh = createRunwayAssembly(state.startRunway.width, state.startRunway.length, false);
+            const startRwyMesh = createRunwayAssembly(state.startRunway.width, state.startRunway.length, false, 0);
             startRwyMesh.position.set(0, 0, 0);
             worldGroup.add(startRwyMesh);
 
-            const destRwyMesh = createRunwayAssembly(state.destRunway.width, state.destRunway.length, true);
+            const destRwyMesh = createRunwayAssembly(state.destRunway.width, state.destRunway.length, true, state.targetHeadingDeg);
             destRwyMesh.position.set(state.destRunway.x, 0, state.destRunway.z);
             destRwyMesh.rotation.y = -targetRad;
             worldGroup.add(destRwyMesh);
 
-            // Coastal Island Pads sized to fit the extended runways
+            // Coastal Island Pads sized to fit the extended runways & terminals
             if (state.terrainType === 'coastal') {
                 const islandMat = new THREE.MeshStandardMaterial({ color: 0x3f6212, roughness: 0.9 });
                 const startR = state.startRunway.length * 0.58;
-                const startIsland = new THREE.Mesh(new THREE.CylinderGeometry(startR, startR + 60, 1.2, 28), islandMat);
-                startIsland.scale.set(0.24, 1, 1.0);
-                startIsland.position.set(0, -0.5, 0);
+                const startIsland = new THREE.Mesh(new THREE.CylinderGeometry(startR, startR + 80, 1.2, 28), islandMat);
+                startIsland.scale.set(0.32, 1, 1.0);
+                startIsland.position.set(60, -0.5, 0);
                 worldGroup.add(startIsland);
 
                 const destR = state.destRunway.length * 0.58;
-                const destIsland = new THREE.Mesh(new THREE.CylinderGeometry(destR, destR + 70, 1.2, 28), islandMat);
-                destIsland.scale.set(0.16, 1, 1.0);
-                destIsland.position.set(state.destRunway.x, -0.5, state.destRunway.z);
+                const destIsland = new THREE.Mesh(new THREE.CylinderGeometry(destR, destR + 90, 1.2, 28), islandMat);
+                destIsland.scale.set(0.22, 1, 1.0);
+                destIsland.position.set(
+                    state.destRunway.x + Math.cos(targetRad) * 65,
+                    -0.5,
+                    state.destRunway.z + Math.sin(targetRad) * 65
+                );
                 destIsland.rotation.y = -targetRad;
                 worldGroup.add(destIsland);
             }
 
-            // Scenery Objects (Avoiding Extended Runway & Approach Corridors)
+            // Scenery Objects (Avoiding Extended Runway, Terminal & Approach Corridors)
             const isNearRunway = (x, z) => {
-                if (Math.abs(x) < 260 && Math.abs(z) < state.startRunway.length * 0.65 + 450) return true;
+                if (x > -280 && x < 420 && Math.abs(z) < state.startRunway.length * 0.65 + 450) return true;
                 const relX = x - state.destRunway.x;
                 const relZ = z - state.destRunway.z;
                 const cosH = Math.cos(-state.destRunway.headingRad);
                 const sinH = Math.sin(-state.destRunway.headingRad);
                 const localX = relX * cosH - relZ * sinH;
                 const localZ = relX * sinH + relZ * cosH;
-                return Math.abs(localX) < 320 && Math.abs(localZ) < state.destRunway.length * 0.65 + 750;
+                return localX > -340 && localX < 480 && Math.abs(localZ) < state.destRunway.length * 0.65 + 750;
             };
 
-            const spanRange = Math.max(10500, distMeters + 6000);
-            for (let i = 0; i < 160; i++) {
-                const rx = (Math.random() - 0.5) * spanRange * 1.6;
-                const rz = (Math.random() - 0.5) * spanRange * 1.6 - distMeters * 0.4;
+            // Distribute scenery around departure, along the flight corridor, and around destination (supports up to 200 km)
+            const corridorWidth = Math.min(18000, Math.max(7000, distMeters * 0.25));
+            for (let i = 0; i < 220; i++) {
+                let rx, rz;
+                if (i < 55) {
+                    // Around Departure Airport
+                    rx = (Math.random() - 0.5) * 9000;
+                    rz = (Math.random() - 0.5) * 9000;
+                } else if (i < 115) {
+                    // Around Destination Airport
+                    rx = state.destRunway.x + (Math.random() - 0.5) * 11000;
+                    rz = state.destRunway.z + (Math.random() - 0.5) * 11000;
+                } else {
+                    // Along the flight route corridor between departure and destination
+                    const t = Math.random();
+                    const perp = (Math.random() - 0.5) * corridorWidth;
+                    rx = state.destRunway.x * t + Math.cos(targetRad) * perp;
+                    rz = state.destRunway.z * t + Math.sin(targetRad) * perp;
+                }
+
                 if (isNearRunway(rx, rz)) continue;
 
                 if (state.terrainType === 'inland') {
@@ -2070,11 +2454,13 @@
                 }
             }
 
-            // Hot Air Balloons in Scenic Sky
+            // Hot Air Balloons along Scenic Sky Route
             const balloonColors = [0xf43f5e, 0xf59e0b, 0x38bdf8, 0xa855f7];
-            for (let b = 0; b < 10; b++) {
-                const bx = (Math.random() - 0.5) * Math.max(4000, distMeters * 1.2);
-                const bz = -Math.random() * Math.max(4000, distMeters * 1.1);
+            for (let b = 0; b < 14; b++) {
+                const t = (b + 0.5) / 14;
+                const perp = (Math.random() - 0.5) * 4500;
+                const bx = state.destRunway.x * t + Math.cos(targetRad) * perp;
+                const bz = state.destRunway.z * t + Math.sin(targetRad) * perp;
                 const by = 130 + Math.random() * 190;
                 const env = new THREE.Mesh(
                     new THREE.SphereGeometry(14, 14, 12),
@@ -2592,6 +2978,10 @@
         function updateCamera(dt) {
             const spec = AIRCRAFT_SPECS[state.planeId] || AIRCRAFT_SPECS.a220_300;
 
+            // Keep atmospheric skydome and starfield centered around aircraft so horizon never clips up to 200 km
+            skydomeMesh.position.copy(state.pos);
+            starPoints.position.copy(state.pos);
+
             if (state.mode === 'SETUP') {
                 // Orbiting showcase camera on pre-flight screen
                 const t = performance.now() * 0.00025;
@@ -2707,7 +3097,7 @@
             const dx = state.destRunway.x - state.pos.x;
             const dz = state.destRunway.z - state.pos.z;
             const dist = Math.hypot(dx, dz);
-            const maxRadarRange = Math.max(3000, state.targetDistanceKm * 1150);
+            const maxRadarRange = Math.max(5000, state.targetDistanceKm * 1150);
             const clampedDist = Math.min(dist, maxRadarRange);
             const angle = Math.atan2(dx, -dz);
             const blipDist = (clampedDist / maxRadarRange) * (r - 14);
@@ -2982,7 +3372,7 @@
 
                         const gsSlope = Math.tan(THREE.MathUtils.degToRad(3.2));
                         targetAlt = Math.min(220, distToAim * gsSlope);
-                        targetSpd = distToAim < 2600 ? (vrSpeed * 1.12) : (vrSpeed * 1.42);
+                        targetSpd = distToAim < 2600 ? (vrSpeed * 1.06) : (vrSpeed * 1.42);
                     }
 
                     // Lateral Steering toward Steer Target (with gentle wings-level damping near runway)
@@ -3002,15 +3392,14 @@
                     rollInput = THREE.MathUtils.clamp(bankErr * 2.1, -0.85, 0.85);
                     yawInput = THREE.MathUtils.clamp(yawErr * (nearTouchdown ? 2.0 : 0.9), -0.65, 0.65);
 
-                    // Vertical Pitch & Firm Touchdown Flare (no floating over runway)
+                    // Vertical Pitch & Realistic Nose-Up Flare (low speed prevents ballooning so it settles onto runway)
                     if (state.apFinalLocked && heightAboveRwy < 16 && geom.along > -520) {
-                        targetSpd = vrSpeed * 0.82;
+                        targetSpd = vrSpeed * 0.86;
                         state.throttle = 0;
                         state.spoilersOn = true;
-                        const desiredFlareSink = THREE.MathUtils.lerp(-2.6, -1.6, 1 - (heightAboveRwy / 16));
-                        const targetPitch = Math.asin(THREE.MathUtils.clamp(desiredFlareSink / Math.max(20, state.speed), -0.25, 0.15));
-                        const pitchErr = targetPitch - state.euler.x;
-                        pitchInput = THREE.MathUtils.clamp(pitchErr * 4.5, -0.8, 0.8);
+                        const flarePitch = THREE.MathUtils.degToRad(THREE.MathUtils.lerp(2.5, 5.5, 1 - (heightAboveRwy / 16)));
+                        const pitchErr = flarePitch - state.euler.x;
+                        pitchInput = THREE.MathUtils.clamp(pitchErr * 4.5, -0.5, 0.85);
                     } else {
                         const altErr = (targetAlt + AIRPORT_ELEVATION) - state.pos.y;
                         const desiredClimb = THREE.MathUtils.clamp(altErr * 0.3, -15, 15);
@@ -3074,18 +3463,17 @@
 
                     // Approach speed protection & gentle auto-throttle when pilot isn't holding W/S
                     if (!manualThrUp && !manualThrDown && state.engineOn && state.autopilotMode === 0) {
-                        const targetApproachSpd = vrSpeed * 1.12;
+                        const targetApproachSpd = vrSpeed * 1.08;
                         const spdErr = targetApproachSpd - state.speed;
                         state.throttle = THREE.MathUtils.clamp(state.throttle + spdErr * 0.018 * dt, 0.05, 0.85);
                     }
 
-                    // Controlled Touchdown Flare cushion below 14m over runway approach
+                    // Controlled Nose-Up Flare cushion below 14m over runway approach
                     if ((state.pos.y - AIRPORT_ELEVATION) < 14 && geom.along > -520 && manualPitchDown === 0) {
                         state.throttle = 0;
-                        const desiredFlareSink = -1.6;
-                        const targetPitch = Math.asin(THREE.MathUtils.clamp(desiredFlareSink / Math.max(20, state.speed), -0.25, 0.15));
-                        if (state.euler.x < targetPitch) {
-                            pitchInput = Math.max(pitchInput, THREE.MathUtils.clamp((targetPitch - state.euler.x) * 3.5, 0.15, 0.75));
+                        const targetFlarePitch = THREE.MathUtils.degToRad(4.5);
+                        if (state.euler.x < targetFlarePitch) {
+                            pitchInput = Math.max(pitchInput, THREE.MathUtils.clamp((targetFlarePitch - state.euler.x) * 3.5, 0.15, 0.75));
                         }
                     }
                 } else if (state.onGround && state.hasTakenOff) {
@@ -3241,18 +3629,47 @@
                     state.euler.x += (Math.random() - 0.5) * state.turbulence * 0.2 * turbScale * dt;
                 }
 
-                // Lift, Gravity, Ground Effect & Clean Pitch-Down Descent
+                // Realistic Aerodynamic Lift, Low-Speed Landing Flare Cushion & Sink
+                // At low landing speed, raising the nose (flare) cushions the descent rate and bleeds speed
+                // instead of floating or climbing back up into the air.
                 const effStall = spec.stallSpeed * payloadPreset.vrMult * (state.flapsOn ? 0.84 : 1.0);
                 state.isStalling = airspeed < effStall && state.pos.y > 4;
 
-                const targetClimbRate = Math.sin(state.euler.x) * state.speed * (state.flapsOn ? 1.08 : 1.0);
+                const cruiseLiftSpeed = vrSpeed * 1.28;
+                const speedLiftRatio = THREE.MathUtils.clamp(airspeed / Math.max(15, cruiseLiftSpeed), 0, 1.35);
+
+                // Induced flare drag when raising the nose at low landing speed
+                if (state.euler.x > 0.02 && airspeed < cruiseLiftSpeed * 1.15 && state.throttle < 0.45) {
+                    const flareInducedDrag = Math.sin(state.euler.x) * 6.5 * dt;
+                    state.speed = Math.max(0, state.speed - flareInducedDrag);
+                }
+
+                const rawClimbRate = Math.sin(state.euler.x) * state.speed * (state.flapsOn ? 1.08 : 1.0);
+                let targetClimbRate;
+                if (rawClimbRate > 0 && speedLiftRatio < 1.0) {
+                    // Low-speed regime: pitch-up softens sink rate without generating climb lift
+                    const lowSpeedSink = (1.0 - speedLiftRatio) * 6.8;
+                    targetClimbRate = rawClimbRate * Math.pow(speedLiftRatio, 1.35) - lowSpeedSink;
+                    if (airspeed < vrSpeed * 1.15 && state.throttle < 0.45) {
+                        targetClimbRate = Math.min(-0.55, targetClimbRate);
+                    }
+                } else {
+                    targetClimbRate = rawClimbRate;
+                }
+
                 const stallSink = state.isStalling ? -((effStall - airspeed) * 0.55 + 3.5) : 0;
-                const groundEffect = state.pos.y < 14 ? (14 - state.pos.y) * 0.08 : 0;
+                const heightAboveSurface = Math.max(0, state.pos.y - getGroundHeightAt(state.pos.x, state.pos.z));
+                const groundEffect = heightAboveSurface < 14 ? (14 - heightAboveSurface) * 0.045 : 0;
                 let desiredVsi = targetClimbRate + stallSink + groundEffect;
 
+                // Ensure slow landing flare always settles smoothly onto the runway rather than floating
+                if (airspeed < vrSpeed * 1.15 && state.throttle < 0.45 && heightAboveSurface < 25) {
+                    desiredVsi = Math.min(-0.5, desiredVsi);
+                }
+
                 // Landing Assist vertical sink-rate cushion right above runway
-                if (state.landingAssist && state.pos.y < 14 && Math.abs(geom.along) < 650 && desiredVsi < -2.6) {
-                    desiredVsi = THREE.MathUtils.lerp(desiredVsi, -1.8, 0.65);
+                if (state.landingAssist && heightAboveSurface < 14 && Math.abs(geom.along) < 650 && desiredVsi < -2.4) {
+                    desiredVsi = THREE.MathUtils.lerp(desiredVsi, -1.5, 0.65);
                 }
 
                 const prevVsi = state.verticalSpeed;
@@ -3407,7 +3824,8 @@
 
             const spec = AIRCRAFT_SPECS[state.planeId] || AIRCRAFT_SPECS.cessna_172;
             const diffPreset = DIFFICULTY_PRESETS[state.difficulty] || DIFFICULTY_PRESETS.assist;
-            const maxSafeVsi = spec.maxSafeLandingVsi * diffPreset.vsiToleranceMult;
+            const assistBonus = state.landingAssist ? 1.15 : 1.0;
+            const maxSafeVsi = spec.maxSafeLandingVsi * diffPreset.vsiToleranceMult * assistBonus;
 
             const relX = state.pos.x - state.destRunway.x;
             const relZ = state.pos.z - state.destRunway.z;
@@ -3426,7 +3844,7 @@
                     false,
                     'F',
                     '하드 랜딩 (강하율 초과)!',
-                    `접지 강하율(${touchdownVsi.toFixed(1)} m/s)이 기체 허용 한계를 초과했습니다. 착륙 직전 기수를 살짝 들어 감속하세요.`
+                    `접지 강하율(${Math.abs(touchdownVsi).toFixed(1)} m/s)이 기체 허용 한계(${maxSafeVsi.toFixed(1)} m/s)를 초과했습니다. 착륙 직전 기수를 살짝 들어 감속하세요.`
                 );
                 return;
             }
@@ -3450,70 +3868,75 @@
                     false,
                     'F',
                     '동체 착륙 (랜딩기어 미전개)!',
-                    '랜딩기어([G] 키)를 내리지 않은 상태로 활주로에 접지했습니다.'
+                    '랜딩기어([L] 키)를 내리지 않은 상태로 활주로에 접지했습니다.'
                 );
                 return;
             }
 
-            soundEngine.playTouchdown(false);
-            spawnTouchdownSmoke(state.pos);
+            // Valid Runway Touchdown! Engage B-Brake & Spoilers immediately
             state.touchedDownOnDest = true;
             state.throttle = 0;
             state.spoilersOn = true;
-            setAdvisor('🛑 목적지 활주로 접지 성공! 오토브레이크 및 역추진으로 감속 정지 중...', 'emerald');
+            soundEngine.playTouchdown(false);
+            spawnTouchdownSmoke(state.pos);
+            setAdvisor('🛑 활주로 접지 완료! B 브레이크 자동 작동 중 · 완전 정지까지 대기하세요.', 'emerald');
         }
 
         function completeLandingSuccess() {
             const diffPreset = DIFFICULTY_PRESETS[state.difficulty] || DIFFICULTY_PRESETS.assist;
-            const sinkRate = Math.abs(state.lastTouchdownVsi);
-
-            let grade = 'C';
-            let gradeBonus = 400;
-            if (sinkRate <= 1.8) {
+            const vsiAbs = Math.abs(state.lastTouchdownVsi);
+            let grade = 'B';
+            let gradeBonus = 300;
+            if (vsiAbs <= 2.8) {
                 grade = 'S';
-                gradeBonus = 1200;
-            } else if (sinkRate <= 3.6) {
+                gradeBonus = 1000;
+            } else if (vsiAbs <= 5.5) {
                 grade = 'A';
-                gradeBonus = 900;
-            } else if (sinkRate <= 6.2) {
-                grade = 'B';
                 gradeBonus = 650;
             }
 
-            const distBonus = Math.round(state.targetDistanceKm * 180);
-            const windBonus = Math.round(state.setupWindSpeedKt * 10);
-            const weatherBonus = state.weather === 'storm' ? 400 : (state.weather === 'mist' ? 200 : 0);
-            state.score = Math.round((gradeBonus + distBonus + windBonus + weatherBonus) * diffPreset.scoreMult);
+            const distBonus = Math.round(state.targetDistanceKm * 120);
+            const rawTotal = 500 + distBonus + gradeBonus;
+            state.score = Math.round(rawTotal * diffPreset.scoreMult);
 
             soundEngine.playSuccess();
             endMission(
                 true,
                 grade,
                 '목적지 활주로 착륙 성공!',
-                `접지 강하율 ${state.lastTouchdownVsi.toFixed(1)} m/s로 목적지 공항 활주로에 안전하게 정지했습니다.`
+                `접지 강하율 ${state.lastTouchdownVsi.toFixed(1)} m/s로 목적지 공항에 안전하게 착륙했습니다.`
             );
         }
 
         function endMission(success, grade, title, desc) {
             state.mode = 'ENDED';
+            state.autopilotMode = 0;
+
             const spec = AIRCRAFT_SPECS[state.planeId] || AIRCRAFT_SPECS.cessna_172;
-            const payloadPreset = PAYLOAD_PRESETS[state.payload] || PAYLOAD_PRESETS.standard;
-            const terrainPreset = TERRAIN_PRESETS[state.terrainType] || TERRAIN_PRESETS.inland;
-            const weatherPreset = WEATHER_PRESETS[state.weather] || WEATHER_PRESETS.clear;
-            const diffPreset = DIFFICULTY_PRESETS[state.difficulty] || DIFFICULTY_PRESETS.assist;
+            const tPreset = TERRAIN_PRESETS[state.terrainType] || TERRAIN_PRESETS.inland;
+            const wPreset = WEATHER_PRESETS[state.weather] || WEATHER_PRESETS.clear;
+            const pPreset = PAYLOAD_PRESETS[state.payload] || PAYLOAD_PRESETS.standard;
+
+            const iconEl = document.getElementById('result-icon');
+            const gradeEl = document.getElementById('result-grade');
+            const titleEl = document.getElementById('result-title');
+            const descEl = document.getElementById('result-desc');
+
+            if (iconEl) iconEl.textContent = success ? '🏆' : '⚠️';
+            if (gradeEl) {
+                gradeEl.textContent = `LANDING GRADE: ${grade}`;
+                gradeEl.className = success
+                    ? 'inline-block px-3 py-1 rounded-full text-xs font-mono-hud font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 mb-2'
+                    : 'inline-block px-3 py-1 rounded-full text-xs font-mono-hud font-extrabold bg-rose-500/20 text-rose-300 border border-rose-400/40 mb-2';
+            }
+            if (titleEl) titleEl.textContent = title;
+            if (descEl) descEl.textContent = desc;
+
             const mins = String(Math.floor(state.flightTimeSec / 60)).padStart(2, '0');
             const secs = String(Math.floor(state.flightTimeSec % 60)).padStart(2, '0');
 
-            document.getElementById('result-icon').textContent = success ? '🏆' : '⚠️';
-            const gradeEl = document.getElementById('result-grade');
-            gradeEl.textContent = `LANDING GRADE: ${grade}`;
-            gradeEl.className = 'inline-block px-3 py-1 rounded-full text-xs font-mono-hud font-extrabold mb-2 ' +
-                (success ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-rose-500/20 text-rose-300 border border-rose-400/40');
-
-            document.getElementById('result-title').textContent = title;
-            document.getElementById('result-desc').textContent = desc;
-            document.getElementById('res-plane').textContent = `${spec.name} (${payloadPreset.label})`;
-            document.getElementById('res-env').textContent = `${terrainPreset.label} • ${weatherPreset.label} • ${diffPreset.label}`;
+            document.getElementById('res-plane').textContent = `${spec.name} (${pPreset.label})`;
+            document.getElementById('res-env').textContent = `${tPreset.label} • ${wPreset.label}`;
             document.getElementById('res-dist-time').textContent = `${state.targetDistanceKm.toFixed(1)} km / ${mins}:${secs}`;
             document.getElementById('res-vsi').textContent = `${state.lastTouchdownVsi.toFixed(1)} m/s`;
             document.getElementById('res-score').textContent = `${state.score.toLocaleString()} PTS`;
@@ -3522,137 +3945,144 @@
         }
 
         // ==========================================
-        // 11. HUD & COCKPIT OVERLAY UPDATE
+        // 11. HUD TELEMETRY & WORLD ANIMATION UPDATE
         // ==========================================
         function updateHUD() {
-            if (state.mode !== 'PLAYING') return;
-
             const spec = AIRCRAFT_SPECS[state.planeId] || AIRCRAFT_SPECS.cessna_172;
             const payloadPreset = PAYLOAD_PRESETS[state.payload] || PAYLOAD_PRESETS.standard;
-            const knots = Math.round(state.speed * 1.94384);
-            const kmh = Math.round(state.speed * 3.6);
-            const vrKnots = Math.round(spec.takeoffSpeed * payloadPreset.vrMult * 1.94384);
-            const altMeters = Math.max(0, Math.round(state.pos.y));
-            const altFeet = Math.round(altMeters * 3.28084);
-            const hdgDeg = Math.round(getHeadingDeg()) % 360;
-            const targetBearing = Math.round(getBearingToDestDeg()) % 360;
-            const distKm = Math.hypot(state.destRunway.x - state.pos.x, state.destRunway.z - state.pos.z) / 1000;
+            const vrKt = Math.round(spec.takeoffSpeed * payloadPreset.vrMult * 1.94384);
 
-            document.getElementById('hud-speed').textContent = knots;
-            document.getElementById('hud-speed-sm').textContent = knots;
-            document.getElementById('hud-speed-side').textContent = knots;
-            document.getElementById('hud-speed-kmh').textContent = kmh;
-            document.getElementById('hud-vr-target').textContent = vrKnots;
+            const speedKt = Math.round(state.speed * 1.94384);
+            const speedKmh = Math.round(state.speed * 3.6);
+            const altM = Math.max(0, Math.round(state.pos.y - AIRPORT_ELEVATION));
+            const altFt = Math.round(altM * 3.28084);
+            const vsiStr = state.verticalSpeed.toFixed(1);
 
-            document.getElementById('hud-alt').textContent = altMeters;
-            document.getElementById('hud-alt-sm').textContent = altMeters;
-            document.getElementById('hud-alt-side').textContent = altMeters;
-            document.getElementById('hud-alt-ft').textContent = altFeet.toLocaleString();
+            const currentHdg = Math.round(getHeadingDeg()) % 360;
+            const targetHdg = Math.round(getBearingToDestDeg()) % 360;
+            const distMeters = Math.hypot(state.destRunway.x - state.pos.x, state.destRunway.z - state.pos.z);
+            const distKmStr = distMeters >= 1000 ? `${(distMeters / 1000).toFixed(1)} KM` : `${Math.round(distMeters)} M`;
 
-            const vsiFormatted = (state.verticalSpeed >= 0 ? '+' : '') + state.verticalSpeed.toFixed(1);
-            document.getElementById('hud-vsi').textContent = vsiFormatted;
-            document.getElementById('hud-vsi-side').textContent = vsiFormatted;
+            document.getElementById('hud-dist-remaining').textContent = distKmStr;
+            document.getElementById('hud-target-hdg').textContent = `${String(targetHdg).padStart(3, '0')}°`;
+            document.getElementById('hud-current-hdg').textContent = `${String(currentHdg).padStart(3, '0')}°`;
+
+            document.getElementById('hud-speed').textContent = speedKt;
+            document.getElementById('hud-speed-side').textContent = speedKt;
+            document.getElementById('hud-speed-kmh').textContent = speedKmh;
+            document.getElementById('hud-vr-target').textContent = vrKt;
+            document.getElementById('hud-speed-sm').textContent = speedKt;
+
+            document.getElementById('hud-alt').textContent = altM;
+            document.getElementById('hud-alt-side').textContent = altM;
+            document.getElementById('hud-alt-ft').textContent = altFt;
+            document.getElementById('hud-alt-sm').textContent = altM;
+
+            document.getElementById('hud-vsi').textContent = vsiStr;
+            document.getElementById('hud-vsi-side').textContent = vsiStr;
             document.getElementById('hud-gforce').textContent = `${state.gForce.toFixed(1)}G`;
-            document.getElementById('hud-wind').textContent = `${String(state.windDirDeg).padStart(3, '0')}°/${Math.round(state.windSpeedMs * 1.94)}KT`;
-
-            document.getElementById('hud-dist-remaining').textContent = `${distKm.toFixed(1)} KM`;
-            document.getElementById('hud-target-hdg').textContent = `${String(targetBearing).padStart(3, '0')}°`;
-            document.getElementById('hud-current-hdg').textContent = `${String(hdgDeg).padStart(3, '0')}°`;
+            document.getElementById('hud-wind').textContent = `${String(state.windDirDeg).padStart(3, '0')}°/${Math.round(state.windSpeedMs * 1.94384)}KT`;
             document.getElementById('hud-score').textContent = state.score.toLocaleString();
 
-            // Autopilot Status Pill
-            const apPill = document.getElementById('hud-ap-status-pill');
-            if (apPill) {
-                if (state.autopilotMode === 1) {
-                    apPill.textContent = `AP1: ALT ${Math.round(state.apTargetAlt)}M / ${Math.round(state.apTargetSpeed * 1.94)}KT`;
-                    apPill.className = 'text-cyan-300 font-bold';
-                } else if (state.autopilotMode === 2) {
-                    apPill.textContent = 'AP2: FULL NAV + AUTOLAND';
-                    apPill.className = 'text-amber-300 font-bold';
-                } else {
-                    apPill.textContent = 'AP: OFF';
-                    apPill.className = 'text-slate-400';
-                }
-            }
-
-            // Landing Assist ILS Guidance Bar Update
-            const laHud = document.getElementById('landing-assist-hud');
-            if (laHud) {
-                const showLa = state.landingAssist || state.autopilotMode === 2;
-                laHud.classList.toggle('hidden', !showLa);
-                if (showLa) {
-                    const geom = computeRunwayApproachGeometry();
-                    const distToAim = Math.max(40, -geom.along);
-
-                    // Localizer lateral deviation (-1 to +1)
-                    const locNorm = THREE.MathUtils.clamp(geom.cross / 260, -1, 1);
-                    const locPct = 50 + locNorm * 45;
-                    document.getElementById('la-loc-marker').style.left = `${locPct}%`;
-                    const locTextEl = document.getElementById('la-loc-text');
-                    if (Math.abs(geom.cross) < 18) {
-                        locTextEl.textContent = '중앙 정렬 ●';
-                        locTextEl.className = 'text-emerald-300 font-bold';
-                    } else if (geom.cross > 0) {
-                        locTextEl.textContent = `좌측 선회 ◀ (${Math.round(geom.cross)}m)`;
-                        locTextEl.className = 'text-amber-300';
-                    } else {
-                        locTextEl.textContent = `우측 선회 ▶ (${Math.round(Math.abs(geom.cross))}m)`;
-                        locTextEl.className = 'text-amber-300';
-                    }
-
-                    // Glideslope deviation (3.0 deg target)
-                    const glideDeg = THREE.MathUtils.radToDeg(Math.atan2(Math.max(0, state.pos.y), distToAim));
-                    const gsNorm = THREE.MathUtils.clamp((glideDeg - 3.0) / 2.2, -1, 1);
-                    const gsPct = 50 + gsNorm * 45;
-                    document.getElementById('la-gs-marker').style.left = `${gsPct}%`;
-                    const gsTextEl = document.getElementById('la-gs-text');
-                    if (Math.abs(glideDeg - 3.0) < 0.45) {
-                        gsTextEl.textContent = `적정 (${glideDeg.toFixed(1)}°)`;
-                        gsTextEl.className = 'text-emerald-300 font-bold';
-                    } else if (glideDeg > 3.0) {
-                        gsTextEl.textContent = `고도 높음 ▼ (${glideDeg.toFixed(1)}°)`;
-                        gsTextEl.className = 'text-amber-300';
-                    } else {
-                        gsTextEl.textContent = `고도 낮음 ▲ (${glideDeg.toFixed(1)}°)`;
-                        gsTextEl.className = 'text-rose-300';
-                    }
-
-                    document.getElementById('la-status-text').textContent =
-                        distKm < 1.2 ? `최종 접지 구간 (${Math.round(distKm * 1000)}m)` : `활주로 거리 ${distKm.toFixed(1)} km`;
-                }
-            }
-
-            // Engine & Throttle UI
-            const engineBadge = document.getElementById('hud-engine-badge');
-            if (state.engineOn) {
-                engineBadge.textContent = `ON (${Math.round(state.engineRpm * 100)}% RPM)`;
-                engineBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-mono-hud font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
-            } else {
-                engineBadge.textContent = 'OFF (정지)';
-                engineBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-mono-hud font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40';
-            }
+            // Engine & Throttle
             const thrPct = Math.round(state.throttle * 100);
             document.getElementById('hud-throttle-pct').textContent = `${thrPct}%`;
             document.getElementById('hud-throttle-bar').style.width = `${thrPct}%`;
 
-            // Aircraft Systems UI
-            const flapsEl = document.getElementById('hud-flaps-state');
-            flapsEl.textContent = state.flapsOn ? 'DOWN' : 'UP';
-            flapsEl.className = state.flapsOn ? 'text-amber-300' : 'text-slate-400';
+            const engBadge = document.getElementById('hud-engine-badge');
+            const engBtn = document.getElementById('btn-engine');
+            if (state.engineOn) {
+                engBadge.textContent = 'ON (가동중)';
+                engBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-mono-hud font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+                engBtn.textContent = '🔌 시동 끄기 [E]';
+                engBtn.className = 'sim-btn col-span-2 py-2 rounded-xl bg-rose-600/85 hover:bg-rose-500 text-white font-bold text-xs cursor-pointer';
+            } else {
+                engBadge.textContent = 'OFF (정지)';
+                engBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-mono-hud font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40';
+                engBtn.textContent = '⚡ 시동 [E]';
+                engBtn.className = 'sim-btn col-span-2 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs cursor-pointer';
+            }
 
-            const gearEl = document.getElementById('hud-gear-state');
-            gearEl.textContent = state.gearDown ? 'DOWN' : 'UP';
-            gearEl.className = state.gearDown ? 'text-emerald-300' : 'text-slate-400';
+            // Systems Mini Panel
+            const flapsState = document.getElementById('hud-flaps-state');
+            flapsState.textContent = state.flapsOn ? 'DOWN' : 'UP';
+            flapsState.className = state.flapsOn ? 'text-sky-300' : 'text-slate-400';
 
-            const spoilersEl = document.getElementById('hud-spoilers-state');
-            spoilersEl.textContent = state.spoilersOn ? 'DEPLOY' : 'ARM';
-            spoilersEl.className = state.spoilersOn ? 'text-amber-300' : 'text-slate-400';
+            const gearState = document.getElementById('hud-gear-state');
+            const gearBtn = document.getElementById('btn-gear');
+            gearState.textContent = state.gearDown ? 'DOWN' : 'UP';
+            gearBtn.className = state.gearDown
+                ? 'sim-btn px-2 py-0.5 rounded bg-emerald-950/80 text-emerald-300 border border-emerald-500/40 cursor-pointer'
+                : 'sim-btn px-2 py-0.5 rounded bg-slate-800 text-slate-400 hover:bg-slate-700 cursor-pointer';
 
-            // 1st-Person Cockpit HUD SVG Updates
-            if (state.cameraMode === '1ST') {
-                document.getElementById('cockpit-hdg-text').textContent = `${String(hdgDeg).padStart(3, '0')}°`;
-                document.getElementById('cockpit-spd-text').textContent = `${knots} KT`;
-                document.getElementById('cockpit-alt-text').textContent = `${altMeters} M`;
+            const spState = document.getElementById('hud-spoilers-state');
+            spState.textContent = state.spoilersOn ? 'DEPLOY' : 'ARM';
+            spState.className = state.spoilersOn ? 'text-amber-300' : 'text-slate-400';
+
+            // Autopilot, Landing Assist, Flight Assist, Camera View Buttons
+            const apBtn = document.getElementById('btn-autopilot');
+            const apPill = document.getElementById('hud-ap-status-pill');
+            if (state.autopilotMode === 0) {
+                apBtn.textContent = '🤖 AP OFF [F]';
+                apBtn.className = 'sim-btn hud-glass px-3 py-2 rounded-xl text-xs font-bold text-slate-200 hover:bg-slate-800/80 cursor-pointer';
+                apPill.textContent = 'AP: OFF';
+                apPill.className = 'text-slate-400';
+            } else if (state.autopilotMode === 1) {
+                apBtn.textContent = '🤖 AP1 고도·속도 [F]';
+                apBtn.className = 'sim-btn hud-glass px-3 py-2 rounded-xl text-xs font-bold text-cyan-300 border border-cyan-400/50 bg-cyan-950/60 cursor-pointer';
+                apPill.textContent = `AP1: ${Math.round(state.apTargetAlt)}m`;
+                apPill.className = 'text-cyan-300 font-bold';
+            } else {
+                apBtn.textContent = '🤖 AP2 자동착륙 [F]';
+                apBtn.className = 'sim-btn hud-glass px-3 py-2 rounded-xl text-xs font-bold text-amber-300 border border-amber-400/50 bg-amber-950/60 cursor-pointer';
+                apPill.textContent = 'AP2: FULL AUTO';
+                apPill.className = 'text-amber-300 font-bold';
+            }
+
+            const laBtn = document.getElementById('btn-landing-assist');
+            const laHud = document.getElementById('landing-assist-hud');
+            const showIls = state.landingAssist || state.autopilotMode === 2;
+            if (state.landingAssist) {
+                laBtn.textContent = '🛬 착륙보조 ON [G]';
+                laBtn.className = 'sim-btn hud-glass px-3 py-2 rounded-xl text-xs font-bold text-emerald-300 border border-emerald-400/50 bg-emerald-950/60 cursor-pointer';
+            } else {
+                laBtn.textContent = '🛬 착륙보조 OFF [G]';
+                laBtn.className = 'sim-btn hud-glass px-3 py-2 rounded-xl text-xs font-bold text-slate-200 hover:bg-slate-800/80 cursor-pointer';
+            }
+
+            if (showIls && state.mode === 'PLAYING') {
+                laHud.classList.remove('hidden');
+                const geom = computeRunwayApproachGeometry();
+                const locPct = THREE.MathUtils.clamp(50 - (geom.cross / 250) * 50, 5, 95);
+                document.getElementById('la-loc-marker').style.left = `${locPct}%`;
+                document.getElementById('la-loc-text').textContent = Math.abs(geom.cross) < 25 ? '중앙 정렬' : (geom.cross > 0 ? '좌측 수정 ◀' : '우측 수정 ▶');
+
+                const distToAim = Math.max(80, -geom.along);
+                const idealAlt = distToAim * Math.tan(THREE.MathUtils.degToRad(3.1)) + AIRPORT_ELEVATION;
+                const gsErr = state.pos.y - idealAlt;
+                const gsPct = THREE.MathUtils.clamp(50 + (gsErr / 60) * 50, 5, 95);
+                document.getElementById('la-gs-marker').style.left = `${gsPct}%`;
+                document.getElementById('la-gs-text').textContent = Math.abs(gsErr) < 12 ? '적정 강하각' : (gsErr > 0 ? '고도 높음 ▼' : '고도 낮음 ▲');
+            } else {
+                laHud.classList.add('hidden');
+            }
+
+            const assistBtn = document.getElementById('btn-toggle-assist');
+            assistBtn.textContent = state.flightAssist ? '🛡️ 비행보조 ON [Z]' : '🛡️ 비행보조 OFF [Z]';
+            assistBtn.className = state.flightAssist
+                ? 'sim-btn hud-glass px-3 py-2 rounded-xl text-xs font-bold text-emerald-300 hover:bg-slate-800/80 cursor-pointer'
+                : 'sim-btn hud-glass px-3 py-2 rounded-xl text-xs font-bold text-slate-400 hover:bg-slate-800/80 cursor-pointer';
+
+            const viewBtn = document.getElementById('btn-toggle-view');
+            viewBtn.textContent = state.cameraMode === '1ST' ? '🎥 1인칭 조종석 [V]' : '🎥 3인칭 시점 [V]';
+
+            // 1st-Person Cockpit SVG HUD Updates
+            const cockpitOverlay = document.getElementById('cockpit-overlay');
+            if (state.cameraMode === '1ST' && state.mode === 'PLAYING') {
+                cockpitOverlay.classList.remove('hidden');
+                document.getElementById('cockpit-hdg-text').textContent = `${String(currentHdg).padStart(3, '0')}°`;
+                document.getElementById('cockpit-spd-text').textContent = `${speedKt} KT`;
+                document.getElementById('cockpit-alt-text').textContent = `${altM} M`;
                 document.getElementById('cockpit-g-text').textContent = `${state.gForce.toFixed(1)} G`;
                 document.getElementById('cockpit-aoa-text').textContent = `AOA ${state.aoaDeg.toFixed(1)}°`;
 
@@ -3660,258 +4090,84 @@
                 const rollDeg = THREE.MathUtils.radToDeg(state.euler.z);
                 const ladder = document.getElementById('hud-pitch-ladder');
                 if (ladder) {
-                    ladder.setAttribute('transform', `translate(0, ${pitchDeg * 12}) rotate(${rollDeg}, 960, 480)`);
+                    ladder.setAttribute('transform', `translate(960, 480) rotate(${rollDeg.toFixed(1)}) translate(-960, ${(-480 + pitchDeg * 12).toFixed(1)})`);
                 }
 
-                const fpv = document.getElementById('hud-fpv');
-                if (fpv) {
-                    const fpvY = THREE.MathUtils.clamp(480 + state.aoaDeg * 11, 240, 720);
-                    fpv.setAttribute('transform', `translate(960, ${fpvY})`);
+                const stallAlert = document.getElementById('cockpit-stall-alert');
+                if (stallAlert) {
+                    if (state.isStalling) stallAlert.classList.remove('hidden');
+                    else stallAlert.classList.add('hidden');
                 }
-
-                // ILS Guidance within 4.2 km of destination runway
-                const ilsGroup = document.getElementById('hud-ils-group');
-                if (ilsGroup) {
-                    if (distKm <= 4.2 && !state.onGround) {
-                        ilsGroup.setAttribute('opacity', '0.9');
-                        let hdgDiff = targetBearing - hdgDeg;
-                        if (hdgDiff > 180) hdgDiff -= 360;
-                        if (hdgDiff < -180) hdgDiff += 360;
-                        const locX = THREE.MathUtils.clamp(960 + hdgDiff * 6, 700, 1220);
-                        const locLine = document.getElementById('hud-ils-loc');
-                        if (locLine) {
-                            locLine.setAttribute('x1', locX);
-                            locLine.setAttribute('x2', locX);
-                        }
-
-                        const horizDist = Math.max(20, distKm * 1000);
-                        const glideDeg = THREE.MathUtils.radToDeg(Math.atan2(state.pos.y, horizDist));
-                        const gsY = THREE.MathUtils.clamp(480 + (glideDeg - 3.0) * 32, 260, 700);
-                        const gsLine = document.getElementById('hud-ils-gs');
-                        if (gsLine) {
-                            gsLine.setAttribute('y1', gsY);
-                            gsLine.setAttribute('y2', gsY);
-                        }
-                    } else {
-                        ilsGroup.setAttribute('opacity', '0');
-                    }
-                }
-
-                const stallBanner = document.getElementById('cockpit-stall-alert');
-                if (stallBanner) {
-                    stallBanner.classList.toggle('hidden', !state.isStalling);
-                }
+            } else {
+                cockpitOverlay.classList.add('hidden');
             }
 
             drawRadar();
             drawADI();
         }
 
-        // ==========================================
-        // 12. INTERACTIVE SYSTEM TOGGLES & LAUNCH
-        // ==========================================
-        function syncAutopilotButtonUI() {
-            const btn = document.getElementById('btn-autopilot');
-            if (!btn) return;
-            if (state.autopilotMode === 1) {
-                btn.textContent = '🤖 AP 1단: 고도·속도 [F]';
-                btn.className = 'sim-btn hud-glass px-3 py-2 rounded-xl text-xs font-bold text-cyan-300 border border-cyan-400/50 bg-cyan-950/50 cursor-pointer';
-            } else if (state.autopilotMode === 2) {
-                btn.textContent = '🤖 AP 2단: 자동착륙 [F]';
-                btn.className = 'sim-btn hud-glass px-3 py-2 rounded-xl text-xs font-bold text-amber-300 border border-amber-400/50 bg-amber-950/50 cursor-pointer';
-            } else {
-                btn.textContent = '🤖 AP OFF [F]';
-                btn.className = 'sim-btn hud-glass px-3 py-2 rounded-xl text-xs font-bold text-slate-200 hover:bg-slate-800/80 cursor-pointer';
+        function updateWorldAnimations(dt) {
+            animatedWorldItems.turbines.forEach(rotor => {
+                rotor.rotation.z += dt * (1.2 + state.windSpeedMs * 0.15);
+            });
+            animatedWorldItems.radars.forEach(dish => {
+                dish.rotation.y += dt * 1.4;
+            });
+            animatedWorldItems.balloons.forEach(b => {
+                b.mesh.position.y = b.baseY + Math.sin(performance.now() * 0.0012 + b.phase) * 8;
+            });
+            if (animatedWorldItems.windsock) {
+                animatedWorldItems.windsock.rotation.y = -THREE.MathUtils.degToRad(state.windDirDeg);
+                const liftAngle = THREE.MathUtils.clamp((state.windSpeedMs / 18) * (Math.PI / 2), 0.12, Math.PI / 2);
+                animatedWorldItems.windsock.rotation.x = liftAngle;
+            }
+            if (animatedWorldItems.rainPoints) {
+                animatedWorldItems.rainPoints.position.set(state.pos.x, Math.max(0, state.pos.y - 60), state.pos.z);
             }
         }
 
-        function syncLandingAssistButtonUI() {
-            const btn = document.getElementById('btn-landing-assist');
-            if (!btn) return;
-            if (state.landingAssist) {
-                btn.textContent = '🛬 착륙보조 ON [G]';
-                btn.className = 'sim-btn hud-glass px-3 py-2 rounded-xl text-xs font-bold text-emerald-300 border border-emerald-400/50 bg-emerald-950/50 cursor-pointer';
-            } else {
-                btn.textContent = '🛬 착륙보조 OFF [G]';
-                btn.className = 'sim-btn hud-glass px-3 py-2 rounded-xl text-xs font-bold text-slate-200 hover:bg-slate-800/80 cursor-pointer';
-            }
+        // ==========================================
+        // 12. FLIGHT START, CONTROLS & EVENT BINDINGS
+        // ==========================================
+        function getDirectionName(deg) {
+            const dirs = ['북', '북동', '동', '남동', '남', '남서', '서', '북서'];
+            return dirs[Math.round(deg / 45) % 8];
         }
 
-        async function cycleAutopilot() {
-            await soundEngine.init();
+        function startFlight() {
+            soundEngine.init();
+            document.getElementById('setup-screen').classList.add('hidden');
+            document.getElementById('result-modal').classList.add('hidden');
+            document.getElementById('flight-hud').classList.remove('hidden');
+
+            generateWorld();
+            buildAircraftModel(state.planeId);
+
             const spec = AIRCRAFT_SPECS[state.planeId] || AIRCRAFT_SPECS.cessna_172;
             const payloadPreset = PAYLOAD_PRESETS[state.payload] || PAYLOAD_PRESETS.standard;
+            const diffPreset = DIFFICULTY_PRESETS[state.difficulty] || DIFFICULTY_PRESETS.assist;
+            const tPreset = TERRAIN_PRESETS[state.terrainType] || TERRAIN_PRESETS.inland;
             const vrSpeed = spec.takeoffSpeed * payloadPreset.vrMult;
 
-            state.autopilotMode = (state.autopilotMode + 1) % 3;
-            state.apFinalLocked = false;
-            syncAutopilotButtonUI();
-
-            if (state.autopilotMode === 1) {
-                state.apTargetAlt = Math.max(40, Math.round(state.pos.y));
-                state.apTargetSpeed = Math.max(vrSpeed * 1.2, state.speed);
-                soundEngine.playTone(580, 0.12, 'triangle', 0.14);
-                if (state.onGround) {
-                    setAdvisor('🤖 오토파일럿 1단계 대기 (고도·속도 유지): 이륙 후 고도·속도를 고정합니다. [F] 한 번 더 누르면 전 자동 이착륙(2단계)!', 'sky');
-                } else {
-                    setAdvisor(`🤖 오토파일럿 1단계 ON: 고도 ${state.apTargetAlt}m / 속도 ${Math.round(state.apTargetSpeed * 1.94)} KT 유지 중 (좌우 선회 수동 조작 가능)`, 'sky');
-                }
-            } else if (state.autopilotMode === 2) {
-                soundEngine.playTone(740, 0.14, 'triangle', 0.15);
-                setTimeout(() => soundEngine.playTone(880, 0.14, 'triangle', 0.15), 110);
-                setAdvisor('🤖 오토파일럿 2단계 ON: 목적지 활주로까지 방향 조종·접근·착륙·정지를 전 자동으로 수행합니다!', 'amber');
-            } else {
-                soundEngine.playTone(340, 0.12, 'triangle', 0.12);
-                setAdvisor('🤖 오토파일럿 해제 (MANUAL CONTROL): 기장님 수동 조종으로 전환되었습니다.', 'emerald');
-            }
-        }
-
-        function toggleLandingAssist() {
-            state.landingAssist = !state.landingAssist;
-            syncLandingAssistButtonUI();
-            soundEngine.playTone(state.landingAssist ? 640 : 380, 0.11, 'sine', 0.12);
-            if (state.landingAssist) {
-                setAdvisor('🛬 착륙 보조 ON: ILS 정렬·강하각 가이드 활성화 및 공항 접근 시 기어·플랩·플레어·제동을 보조합니다.', 'emerald');
-            } else {
-                setAdvisor('🛬 착륙 보조 OFF', 'amber');
-            }
-        }
-
-        async function toggleEngine() {
-            await soundEngine.init();
-            state.engineOn = !state.engineOn;
-            soundEngine.playTone(state.engineOn ? 440 : 220, 0.16, 'triangle', 0.14);
-            if (state.engineOn) {
-                if (state.throttle < 0.25) state.throttle = 0.35;
-                setAdvisor('엔진 점화 완료! [W] 키 또는 [+추력]으로 속도를 높인 뒤 이륙 속도(VR)에서 기수를 올리세요.', 'emerald');
-            } else {
-                state.throttle = 0;
-                setAdvisor('엔진이 정지되었습니다. 다시 시동하려면 [E] 키를 누르세요.', 'amber');
-            }
-        }
-
-        function toggleFlaps() {
-            state.flapsOn = !state.flapsOn;
-            soundEngine.playTone(state.flapsOn ? 520 : 390, 0.1, 'sine', 0.1);
-            setAdvisor(state.flapsOn ? '플랩 전개 (FLAPS DOWN): 이착륙 양력이 증가합니다.' : '플랩 격납 (FLAPS UP): 순항 항력이 감소합니다.', 'amber');
-        }
-
-        function toggleGear() {
-            if (state.onGround && state.gearDown) {
-                setAdvisor('지상에서는 랜딩기어를 접을 수 없습니다.', 'rose');
-                return;
-            }
-            state.gearDown = !state.gearDown;
-            soundEngine.playTone(state.gearDown ? 330 : 490, 0.14, 'triangle', 0.12);
-            setAdvisor(state.gearDown ? '랜딩기어 전개 (GEAR DOWN)' : '랜딩기어 격납 (GEAR UP)', 'amber');
-        }
-
-        function toggleSpoilers() {
-            state.spoilersOn = !state.spoilersOn;
-            soundEngine.playTone(state.spoilersOn ? 280 : 410, 0.1, 'sine', 0.1);
-            setAdvisor(state.spoilersOn ? '스피드 브레이크 전개: 공중 감속 및 접지 제동력이 증가합니다.' : '스피드 브레이크 해제', 'amber');
-        }
-
-        function toggleAssist() {
-            state.flightAssist = !state.flightAssist;
-            const btn = document.getElementById('btn-toggle-assist');
-            if (btn) {
-                btn.textContent = state.flightAssist ? '🛡️ 비행보조 ON [Z]' : '🎯 수동조종 OFF [Z]';
-                btn.className = 'sim-btn hud-glass px-3 py-2 rounded-xl text-xs font-bold hover:bg-slate-800/80 cursor-pointer ' +
-                    (state.flightAssist ? 'text-emerald-300' : 'text-amber-300');
-            }
-            soundEngine.playTone(state.flightAssist ? 620 : 360, 0.1, 'sine', 0.1);
-        }
-
-        function toggleCameraView() {
-            state.cameraMode = state.cameraMode === '3RD' ? '1ST' : '3RD';
-            const btn = document.getElementById('btn-toggle-view');
-            const cockpitOverlay = document.getElementById('cockpit-overlay');
-            if (state.cameraMode === '1ST') {
-                if (btn) btn.textContent = '🛩️ 1인칭 조종석 [V]';
-                if (cockpitOverlay) cockpitOverlay.classList.remove('hidden');
-            } else {
-                if (btn) btn.textContent = '🎥 3인칭 시점 [V]';
-                if (cockpitOverlay) cockpitOverlay.classList.add('hidden');
-            }
-            soundEngine.playTone(540, 0.08, 'sine', 0.09);
-        }
-
-        async function startFlight() {
-            await soundEngine.init();
-            const spec = AIRCRAFT_SPECS[state.planeId] || AIRCRAFT_SPECS.cessna_172;
-            const payloadPreset = PAYLOAD_PRESETS[state.payload] || PAYLOAD_PRESETS.standard;
-            const terrainPreset = TERRAIN_PRESETS[state.terrainType] || TERRAIN_PRESETS.inland;
-            const diffPreset = DIFFICULTY_PRESETS[state.difficulty] || DIFFICULTY_PRESETS.assist;
-
+            state.mode = 'PLAYING';
             state.flightAssist = diffPreset.assistOn;
-            const assistBtn = document.getElementById('btn-toggle-assist');
-            if (assistBtn) {
-                assistBtn.textContent = state.flightAssist ? '🛡️ 비행보조 ON [Z]' : '🎯 수동조종 OFF [Z]';
-                assistBtn.className = 'sim-btn hud-glass px-3 py-2 rounded-xl text-xs font-bold hover:bg-slate-800/80 cursor-pointer ' +
-                    (state.flightAssist ? 'text-emerald-300' : 'text-amber-300');
-            }
-
-            buildAircraftModel(state.planeId);
-            generateWorld();
-
-            // Reset common telemetry
+            state.autopilotMode = 0;
+            state.apFinalLocked = false;
+            state.landingAssist = false;
+            state.cameraMode = '3RD';
             state.score = 0;
             state.flightTimeSec = 0;
             state.lastTouchdownVsi = 0;
             state.touchedDownOnDest = false;
-            state.isStalling = false;
             state.vrAnnounced = false;
-            state.spoilersOn = false;
-            state.aoaDeg = 0;
+            state.lastGpwsAlt = 999;
+            state.isStalling = false;
             state.gForce = 1.0;
-            state.autopilotMode = 0;
-            state.apFinalLocked = false;
-            state.landingAssist = (state.departureMode === 'approach');
-            syncAutopilotButtonUI();
-            syncLandingAssistButtonUI();
 
-            if (state.departureMode === 'approach') {
-                // Airborne final approach 2.4 km before the extended destination runway threshold
-                const targetRad = THREE.MathUtils.degToRad(state.targetHeadingDeg);
-                const approachDist = state.destRunway.length * 0.5 + 2400;
-                state.pos.set(
-                    state.destRunway.x - Math.sin(targetRad) * approachDist,
-                    165,
-                    state.destRunway.z + Math.cos(targetRad) * approachDist
-                );
-                state.euler.set(0, -targetRad, 0, 'YXZ');
-                state.engineOn = true;
-                state.engineRpm = 0.62;
-                state.throttle = 0.58;
-                state.speed = spec.takeoffSpeed * payloadPreset.vrMult * 1.25;
-                state.verticalSpeed = -2.2;
-                state.onGround = false;
-                state.hasTakenOff = true;
-                state.flapsOn = true;
-                state.gearDown = true;
-                state.gearDeployRatio = 1.0;
-                state.lastGpwsAlt = 165;
-                setAdvisor('최종 착륙 접근 모드! PAPI 진입각등(흰색 2개·빨간색 2개)을 맞춰 활주로에 착륙하세요.', 'emerald');
-            } else if (state.departureMode === 'ready') {
-                // Runway threshold ready for immediate takeoff roll
-                state.pos.set(0, AIRPORT_ELEVATION, state.startRunway.length / 2 - 45);
-                state.euler.set(0, 0, 0, 'YXZ');
-                state.engineOn = true;
-                state.engineRpm = 0.45;
-                state.throttle = 0.5;
-                state.speed = 0;
-                state.verticalSpeed = 0;
-                state.onGround = true;
-                state.hasTakenOff = false;
-                state.flapsOn = true;
-                state.gearDown = true;
-                state.gearDeployRatio = 1.0;
-                state.lastGpwsAlt = 999;
-                setAdvisor('이륙 준비 완료! [W] 키로 최대 추력을 가하고 VR 속도에서 [↓] 키로 기수를 올리세요.', 'emerald');
-            } else {
-                // Cold & Dark at runway threshold
-                state.pos.set(0, AIRPORT_ELEVATION, state.startRunway.length / 2 - 45);
+            document.getElementById('hud-mission-tags').textContent = `${tPreset.label} • ${payloadPreset.label}`;
+
+            if (state.departureMode === 'cold') {
+                state.pos.set(0, AIRPORT_ELEVATION, state.startRunway.length * 0.42);
                 state.euler.set(0, 0, 0, 'YXZ');
                 state.engineOn = false;
                 state.engineRpm = 0;
@@ -3923,351 +4179,351 @@
                 state.flapsOn = false;
                 state.gearDown = true;
                 state.gearDeployRatio = 1.0;
-                state.lastGpwsAlt = 999;
-                setAdvisor('[E] 키 또는 좌측 하단 [시동] 버튼을 눌러 엔진을 켜세요.', 'amber');
+                state.spoilersOn = false;
+                setAdvisor('[E] 키로 엔진 시동을 켜고 [W] 키로 추력을 100%까지 올려 이륙하세요!', 'amber');
+            } else if (state.departureMode === 'ready') {
+                state.pos.set(0, AIRPORT_ELEVATION, state.startRunway.length * 0.42);
+                state.euler.set(0, 0, 0, 'YXZ');
+                state.engineOn = true;
+                state.engineRpm = 0.85;
+                state.throttle = 0.85;
+                state.speed = 0;
+                state.verticalSpeed = 0;
+                state.onGround = true;
+                state.hasTakenOff = false;
+                state.flapsOn = true;
+                state.gearDown = true;
+                state.gearDeployRatio = 1.0;
+                state.spoilersOn = false;
+                setAdvisor(`엔진 가동 완료! 속도 ${Math.round(vrSpeed * 1.94)} KT 도달 시 [↓] 키로 기수를 올려 이륙하세요.`, 'emerald');
+            } else {
+                // Airborne Final Approach 4.1 km out from Destination Runway
+                const targetRad = THREE.MathUtils.degToRad(state.targetHeadingDeg);
+                const rwyDirX = Math.sin(targetRad);
+                const rwyDirZ = -Math.cos(targetRad);
+                const thrX = state.destRunway.x - rwyDirX * (state.destRunway.length * 0.45);
+                const thrZ = state.destRunway.z - rwyDirZ * (state.destRunway.length * 0.45);
+
+                state.pos.set(thrX - rwyDirX * 4100, 235, thrZ - rwyDirZ * 4100);
+                state.euler.set(THREE.MathUtils.degToRad(-2.5), -targetRad, 0, 'YXZ');
+                state.engineOn = true;
+                state.engineRpm = 0.48;
+                state.throttle = 0.48;
+                state.speed = vrSpeed * 1.18;
+                state.verticalSpeed = -2.2;
+                state.onGround = false;
+                state.hasTakenOff = true;
+                state.flapsOn = true;
+                state.gearDown = true;
+                state.gearDeployRatio = 1.0;
+                state.spoilersOn = false;
+                setAdvisor('착륙 최종 접근 구간! 활주로 중앙에 정렬하고 접지 직전 기수를 살짝 당기세요.', 'sky');
             }
 
             aircraftGroup.position.copy(state.pos);
             aircraftGroup.quaternion.setFromEuler(state.euler);
-
-            document.getElementById('hud-mission-tags').textContent = `${terrainPreset.label} • ${payloadPreset.label} • ${diffPreset.label}`;
-            document.getElementById('setup-screen').classList.add('hidden');
-            document.getElementById('result-modal').classList.add('hidden');
-            document.getElementById('flight-hud').classList.remove('hidden');
-
-            if (state.cameraMode === '1ST') {
-                document.getElementById('cockpit-overlay').classList.remove('hidden');
-            } else {
-                document.getElementById('cockpit-overlay').classList.add('hidden');
-            }
-
-            state.mode = 'PLAYING';
-            syncViewportSize();
+            updateHUD();
         }
 
-        // ==========================================
-        // 13. SETUP SCREEN & INPUT EVENT LISTENERS
-        // ==========================================
-        function bindSelectionGroup(selector, dataAttr, stateKey, activeClasses, inactiveClasses, onSelect) {
+        function toggleEngine() {
+            if (state.mode !== 'PLAYING') return;
+            soundEngine.init();
+            state.engineOn = !state.engineOn;
+            if (state.engineOn) {
+                soundEngine.playCallout();
+                setAdvisor('엔진 시동 완료! [W] 키로 추력을 높여 활주로를 가속하세요.', 'emerald');
+            } else {
+                state.throttle = 0;
+                setAdvisor('엔진이 정지되었습니다.', 'amber');
+            }
+        }
+
+        function cycleAutopilot() {
+            if (state.mode !== 'PLAYING') return;
+            soundEngine.init();
+            state.autopilotMode = (state.autopilotMode + 1) % 3;
+            soundEngine.playTone(state.autopilotMode === 0 ? 440 : 660, 0.1, 'triangle', 0.12);
+            if (state.autopilotMode === 1) {
+                state.apTargetAlt = Math.max(80, state.pos.y);
+                state.apTargetSpeed = Math.max(55, state.speed);
+                setAdvisor(`🤖 오토파일럿 1단계: 현재 고도(${Math.round(state.apTargetAlt)}m) 및 속도 자동 유지`, 'sky');
+            } else if (state.autopilotMode === 2) {
+                state.apFinalLocked = false;
+                setAdvisor('🤖 오토파일럿 2단계: 목적지 공항 자동 항법 및 ILS 자동 착륙 활성화!', 'amber');
+            } else {
+                state.apFinalLocked = false;
+                setAdvisor('수동 조종 모드로 전환되었습니다.', 'emerald');
+            }
+        }
+
+        function toggleLandingAssist() {
+            if (state.mode !== 'PLAYING') return;
+            soundEngine.init();
+            state.landingAssist = !state.landingAssist;
+            soundEngine.playTone(state.landingAssist ? 720 : 480, 0.1, 'triangle', 0.12);
+            if (state.landingAssist) {
+                setAdvisor('🛬 착륙 보조 시스템(ILS) ON: 활주로 중앙 정렬 및 접지 플레어를 보조합니다.', 'emerald');
+            } else {
+                setAdvisor('착륙 보조 시스템 OFF', 'amber');
+            }
+        }
+
+        // Keyboard Listeners
+        window.addEventListener('keydown', (e) => {
+            keys[e.code] = true;
+            if (state.mode !== 'PLAYING') return;
+
+            if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {
+                e.preventDefault();
+            }
+            if (e.code === 'KeyE') toggleEngine();
+            if (e.code === 'KeyF') cycleAutopilot();
+            if (e.code === 'KeyG') toggleLandingAssist();
+            if (e.code === 'KeyZ') {
+                state.flightAssist = !state.flightAssist;
+                soundEngine.playTone(540, 0.08);
+            }
+            if (e.code === 'KeyV') {
+                state.cameraMode = state.cameraMode === '3RD' ? '1ST' : '3RD';
+                soundEngine.playTone(620, 0.08);
+            }
+            if (e.code === 'KeyC') {
+                state.flapsOn = !state.flapsOn;
+                soundEngine.playTone(460, 0.08);
+            }
+            if (e.code === 'KeyL') {
+                state.gearDown = !state.gearDown;
+                soundEngine.playTone(420, 0.09);
+            }
+            if (e.code === 'KeyX') {
+                state.spoilersOn = !state.spoilersOn;
+                soundEngine.playTone(390, 0.08);
+            }
+        });
+
+        window.addEventListener('keyup', (e) => {
+            keys[e.code] = false;
+        });
+
+        // Setup Screen Card Selectors
+        function bindSelectionGroup(selector, dataAttr, activeClasses, inactiveClasses, onSelect) {
             const buttons = document.querySelectorAll(selector);
             buttons.forEach(btn => {
                 btn.addEventListener('click', () => {
-                    const val = btn.dataset[dataAttr];
-                    if (!val) return;
-                    state[stateKey] = val;
                     buttons.forEach(b => {
-                        const isSelected = b === btn;
-                        inactiveClasses.forEach(c => b.classList.toggle(c, !isSelected));
-                        activeClasses.forEach(c => b.classList.toggle(c, isSelected));
+                        b.classList.remove(...activeClasses);
+                        b.classList.add(...inactiveClasses);
                     });
-                    if (onSelect) onSelect(val);
+                    btn.classList.remove(...inactiveClasses);
+                    btn.classList.add(...activeClasses);
+                    onSelect(btn.getAttribute(dataAttr));
                 });
             });
         }
 
-        function getCompassDirectionKorean(deg) {
-            const dirs = ['북', '북동', '동', '남동', '남', '남서', '서', '북서'];
-            const idx = Math.round(((deg % 360) / 45)) % 8;
-            return dirs[idx];
+        bindSelectionGroup('.plane-card', 'data-plane', ['border-sky-400', 'bg-sky-950/60'], ['border-slate-700', 'bg-slate-900/75'], (val) => {
+            state.planeId = val;
+            buildAircraftModel(val);
+        });
+
+        bindSelectionGroup('.livery-card', 'data-livery', ['border-sky-400', 'bg-sky-950/70', 'text-sky-200'], ['border-slate-700', 'bg-slate-800/80', 'text-slate-300'], (val) => {
+            state.livery = val;
+            buildAircraftModel(state.planeId);
+        });
+
+        bindSelectionGroup('.departure-card', 'data-departure', ['border-sky-400', 'bg-sky-950/60'], ['border-slate-700', 'bg-slate-800/70'], (val) => {
+            state.departureMode = val;
+        });
+
+        bindSelectionGroup('.terrain-card', 'data-terrain', ['border-emerald-400', 'bg-emerald-950/50'], ['border-slate-700', 'bg-slate-800/70'], (val) => {
+            state.terrainType = val;
+            generateWorld();
+        });
+
+        bindSelectionGroup('.time-card', 'data-time', ['border-sky-400', 'bg-sky-950/60'], ['border-slate-700', 'bg-slate-800/70'], (val) => {
+            state.timeOfDay = val;
+            applyEnvironmentPresets();
+        });
+
+        bindSelectionGroup('.weather-card', 'data-weather', ['border-emerald-400', 'bg-emerald-950/50'], ['border-slate-700', 'bg-slate-800/70'], (val) => {
+            state.weather = val;
+            applyEnvironmentPresets();
+        });
+
+        bindSelectionGroup('.payload-card', 'data-payload', ['border-emerald-400', 'bg-emerald-950/50', 'text-emerald-300'], ['border-slate-700', 'bg-slate-800/70', 'text-slate-300'], (val) => {
+            state.payload = val;
+        });
+
+        bindSelectionGroup('.difficulty-card', 'data-difficulty', ['border-emerald-400', 'bg-emerald-950/50', 'text-emerald-300'], ['border-slate-700', 'bg-slate-800/70', 'text-slate-300'], (val) => {
+            state.difficulty = val;
+        });
+
+        // Sliders & Presets (Distance 5 km ~ 200 km with Direct Input & Slider Sync)
+        const distSlider = document.getElementById('setup-distance');
+        const distInput = document.getElementById('setup-distance-input');
+
+        function setTargetDistanceKm(rawVal, updateInputField = true) {
+            let num = parseFloat(rawVal);
+            if (isNaN(num)) num = 5;
+            num = THREE.MathUtils.clamp(num, 5, 200);
+            state.targetDistanceKm = num;
+            distSlider.value = Math.round(num);
+            if (updateInputField) {
+                distInput.value = Number.isInteger(num) ? String(num) : num.toFixed(1);
+            }
         }
 
-        function getWindStrengthLabel(kt) {
-            if (kt === 0) return '무풍';
-            if (kt <= 12) return '약풍';
-            if (kt <= 26) return '강풍';
-            return '돌풍';
+        distSlider.addEventListener('input', () => {
+            setTargetDistanceKm(distSlider.value, true);
+        });
+
+        distInput.addEventListener('input', () => {
+            const parsed = parseFloat(distInput.value);
+            if (!isNaN(parsed)) {
+                const clamped = THREE.MathUtils.clamp(parsed, 5, 200);
+                state.targetDistanceKm = clamped;
+                distSlider.value = Math.round(clamped);
+            }
+        });
+
+        distInput.addEventListener('change', () => {
+            setTargetDistanceKm(distInput.value, true);
+        });
+
+        distInput.addEventListener('blur', () => {
+            setTargetDistanceKm(distInput.value, true);
+        });
+
+        document.querySelectorAll('.dist-preset').forEach(btn => {
+            btn.addEventListener('click', () => {
+                setTargetDistanceKm(btn.getAttribute('data-km'), true);
+            });
+        });
+
+        const hdgSlider = document.getElementById('setup-heading');
+        const hdgLabel = document.getElementById('setup-heading-label');
+        function updateHeadingUI(deg) {
+            state.targetHeadingDeg = parseInt(deg, 10);
+            hdgSlider.value = state.targetHeadingDeg;
+            hdgLabel.textContent = `${String(state.targetHeadingDeg).padStart(3, '0')}° (${getDirectionName(state.targetHeadingDeg)})`;
+        }
+        hdgSlider.addEventListener('input', () => updateHeadingUI(hdgSlider.value));
+        document.querySelectorAll('.heading-preset').forEach(btn => {
+            btn.addEventListener('click', () => updateHeadingUI(btn.getAttribute('data-deg')));
+        });
+
+        const windDirSlider = document.getElementById('setup-wind-dir');
+        const windDirLabel = document.getElementById('setup-wind-dir-label');
+        function updateWindDirUI(deg) {
+            state.setupWindDirDeg = parseInt(deg, 10);
+            windDirSlider.value = state.setupWindDirDeg;
+            windDirLabel.textContent = `${String(state.setupWindDirDeg).padStart(3, '0')}° (${getDirectionName(state.setupWindDirDeg)})`;
+        }
+        windDirSlider.addEventListener('input', () => updateWindDirUI(windDirSlider.value));
+        document.querySelectorAll('.wind-dir-preset').forEach(btn => {
+            btn.addEventListener('click', () => updateWindDirUI(btn.getAttribute('data-wdeg')));
+        });
+
+        const windSpdSlider = document.getElementById('setup-wind-spd');
+        const windSpdLabel = document.getElementById('setup-wind-spd-label');
+        function updateWindSpdUI(kt) {
+            state.setupWindSpeedKt = parseInt(kt, 10);
+            windSpdSlider.value = state.setupWindSpeedKt;
+            const desc = state.setupWindSpeedKt === 0 ? '무풍' : (state.setupWindSpeedKt <= 14 ? '약풍' : (state.setupWindSpeedKt <= 26 ? '강풍' : '돌풍'));
+            windSpdLabel.textContent = `${state.setupWindSpeedKt} KT (${desc})`;
+        }
+        windSpdSlider.addEventListener('input', () => updateWindSpdUI(windSpdSlider.value));
+        document.querySelectorAll('.wind-spd-preset').forEach(btn => {
+            btn.addEventListener('click', () => updateWindSpdUI(btn.getAttribute('data-wkt')));
+        });
+
+        // HUD & Modal Action Buttons
+        document.getElementById('btn-start-flight').addEventListener('click', startFlight);
+        document.getElementById('btn-retry-same').addEventListener('click', startFlight);
+        document.getElementById('btn-new-flight').addEventListener('click', () => {
+            state.mode = 'SETUP';
+            document.getElementById('result-modal').classList.add('hidden');
+            document.getElementById('flight-hud').classList.add('hidden');
+            document.getElementById('cockpit-overlay').classList.add('hidden');
+            document.getElementById('setup-screen').classList.remove('hidden');
+        });
+        document.getElementById('btn-open-setup').addEventListener('click', () => {
+            state.mode = 'SETUP';
+            state.autopilotMode = 0;
+            document.getElementById('flight-hud').classList.add('hidden');
+            document.getElementById('cockpit-overlay').classList.add('hidden');
+            document.getElementById('setup-screen').classList.remove('hidden');
+        });
+
+        document.getElementById('btn-engine').addEventListener('click', toggleEngine);
+        document.getElementById('btn-autopilot').addEventListener('click', cycleAutopilot);
+        document.getElementById('btn-landing-assist').addEventListener('click', toggleLandingAssist);
+        document.getElementById('btn-toggle-assist').addEventListener('click', () => {
+            state.flightAssist = !state.flightAssist;
+        });
+        document.getElementById('btn-toggle-view').addEventListener('click', () => {
+            state.cameraMode = state.cameraMode === '3RD' ? '1ST' : '3RD';
+        });
+        document.getElementById('btn-toggle-sound').addEventListener('click', (e) => {
+            soundEngine.init();
+            const muted = soundEngine.toggleMute();
+            e.currentTarget.textContent = muted ? '🔇' : '🔊';
+        });
+        document.getElementById('btn-flaps').addEventListener('click', () => { state.flapsOn = !state.flapsOn; });
+        document.getElementById('btn-gear').addEventListener('click', () => { state.gearDown = !state.gearDown; });
+        document.getElementById('btn-spoilers').addEventListener('click', () => { state.spoilersOn = !state.spoilersOn; });
+
+        // Holdable Throttle, Brake & Touch Yoke Pads
+        function bindHoldButton(el, onDown, onUp) {
+            if (!el) return;
+            el.addEventListener('mousedown', (e) => { e.preventDefault(); onDown(); });
+            el.addEventListener('mouseup', onUp);
+            el.addEventListener('mouseleave', onUp);
+            el.addEventListener('touchstart', (e) => { e.preventDefault(); onDown(); }, { passive: false });
+            el.addEventListener('touchend', onUp);
+            el.addEventListener('touchcancel', onUp);
         }
 
-        function initEventListeners() {
-            // Aircraft & Livery
-            bindSelectionGroup(
-                '.plane-card',
-                'plane',
-                'planeId',
-                ['border-sky-400', 'bg-sky-950/60'],
-                ['border-slate-700', 'bg-slate-900/75'],
-                (planeId) => {
-                    buildAircraftModel(planeId);
-                }
-            );
-            bindSelectionGroup(
-                '.livery-card',
-                'livery',
-                'livery',
-                ['border-sky-400', 'bg-sky-950/70', 'text-sky-200'],
-                ['border-slate-700', 'bg-slate-800/80', 'text-slate-300'],
-                () => {
-                    buildAircraftModel(state.planeId);
-                }
-            );
+        bindHoldButton(document.getElementById('btn-thr-up'), () => { touchCtrl.throttleUp = true; }, () => { touchCtrl.throttleUp = false; });
+        bindHoldButton(document.getElementById('btn-thr-down'), () => { touchCtrl.throttleDown = true; }, () => { touchCtrl.throttleDown = false; });
+        bindHoldButton(document.getElementById('btn-brake'), () => { touchCtrl.brake = true; }, () => { touchCtrl.brake = false; });
 
-            // Distance & Heading Sliders
-            const distSlider = document.getElementById('setup-distance');
-            const distLabel = document.getElementById('setup-dist-label');
-            if (distSlider && distLabel) {
-                distSlider.addEventListener('input', () => {
-                    state.targetDistanceKm = Number(distSlider.value);
-                    distLabel.textContent = `${state.targetDistanceKm.toFixed(1)} km`;
-                });
-            }
-
-            const headingSlider = document.getElementById('setup-heading');
-            const headingLabel = document.getElementById('setup-heading-label');
-            const updateHeadingDisplay = (deg) => {
-                state.targetHeadingDeg = deg;
-                if (headingSlider) headingSlider.value = deg;
-                if (headingLabel) {
-                    headingLabel.textContent = `${String(deg).padStart(3, '0')}° (${getCompassDirectionKorean(deg)})`;
-                }
-            };
-            if (headingSlider) {
-                headingSlider.addEventListener('input', () => {
-                    updateHeadingDisplay(Number(headingSlider.value));
-                });
-            }
-            document.querySelectorAll('.heading-preset').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    updateHeadingDisplay(Number(btn.dataset.deg || 0));
-                });
-            });
-
-            // Custom Wind Direction & Wind Speed Sliders & Presets
-            const windDirSlider = document.getElementById('setup-wind-dir');
-            const windDirLabel = document.getElementById('setup-wind-dir-label');
-            const updateWindDirDisplay = (deg) => {
-                state.setupWindDirDeg = deg;
-                if (windDirSlider) windDirSlider.value = deg;
-                if (windDirLabel) {
-                    windDirLabel.textContent = `${String(deg).padStart(3, '0')}° (${getCompassDirectionKorean(deg)})`;
-                }
-                applyEnvironmentPresets();
-            };
-            if (windDirSlider) {
-                windDirSlider.addEventListener('input', () => {
-                    updateWindDirDisplay(Number(windDirSlider.value));
-                });
-            }
-            document.querySelectorAll('.wind-dir-preset').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    updateWindDirDisplay(Number(btn.dataset.wdeg || 0));
-                });
-            });
-
-            const windSpdSlider = document.getElementById('setup-wind-spd');
-            const windSpdLabel = document.getElementById('setup-wind-spd-label');
-            const updateWindSpdDisplay = (kt) => {
-                state.setupWindSpeedKt = kt;
-                if (windSpdSlider) windSpdSlider.value = kt;
-                if (windSpdLabel) {
-                    windSpdLabel.textContent = `${kt} KT (${getWindStrengthLabel(kt)})`;
-                }
-                applyEnvironmentPresets();
-            };
-            if (windSpdSlider) {
-                windSpdSlider.addEventListener('input', () => {
-                    updateWindSpdDisplay(Number(windSpdSlider.value));
-                });
-            }
-            document.querySelectorAll('.wind-spd-preset').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    updateWindSpdDisplay(Number(btn.dataset.wkt || 0));
-                });
-            });
-
-            // Departure, Terrain, Time, Weather, Payload, Difficulty
-            bindSelectionGroup('.departure-card', 'departure', 'departureMode', ['border-sky-400', 'bg-sky-950/60'], ['border-slate-700', 'bg-slate-800/70']);
-            bindSelectionGroup(
-                '.terrain-card',
-                'terrain',
-                'terrainType',
-                ['border-emerald-400', 'bg-emerald-950/50'],
-                ['border-slate-700', 'bg-slate-800/70'],
-                () => generateWorld()
-            );
-            bindSelectionGroup(
-                '.time-card',
-                'time',
-                'timeOfDay',
-                ['border-sky-400', 'bg-sky-950/60'],
-                ['border-slate-700', 'bg-slate-800/70'],
-                () => applyEnvironmentPresets()
-            );
-            bindSelectionGroup(
-                '.weather-card',
-                'weather',
-                'weather',
-                ['border-emerald-400', 'bg-emerald-950/50'],
-                ['border-slate-700', 'bg-slate-800/70'],
-                () => generateWorld()
-            );
-            bindSelectionGroup(
-                '.payload-card',
-                'payload',
-                'payload',
-                ['border-emerald-400', 'bg-emerald-950/50', 'text-emerald-300'],
-                ['border-slate-700', 'bg-slate-800/70', 'text-slate-300']
-            );
-            bindSelectionGroup(
-                '.difficulty-card',
-                'difficulty',
-                'difficulty',
-                ['border-emerald-400', 'bg-emerald-950/50', 'text-emerald-300'],
-                ['border-slate-700', 'bg-slate-800/70', 'text-slate-300']
-            );
-
-            // Launch & Modal Buttons
-            document.getElementById('btn-start-flight').addEventListener('click', startFlight);
-            document.getElementById('btn-retry-same').addEventListener('click', startFlight);
-            document.getElementById('btn-new-flight').addEventListener('click', () => {
-                state.mode = 'SETUP';
-                document.getElementById('result-modal').classList.add('hidden');
-                document.getElementById('flight-hud').classList.add('hidden');
-                document.getElementById('cockpit-overlay').classList.add('hidden');
-                document.getElementById('setup-screen').classList.remove('hidden');
-            });
-            document.getElementById('btn-open-setup').addEventListener('click', () => {
-                state.mode = 'SETUP';
-                document.getElementById('flight-hud').classList.add('hidden');
-                document.getElementById('cockpit-overlay').classList.add('hidden');
-                document.getElementById('setup-screen').classList.remove('hidden');
-            });
-
-            // In-Flight HUD Control Buttons
-            document.getElementById('btn-autopilot').addEventListener('click', cycleAutopilot);
-            document.getElementById('btn-landing-assist').addEventListener('click', toggleLandingAssist);
-            document.getElementById('btn-engine').addEventListener('click', toggleEngine);
-            document.getElementById('btn-flaps').addEventListener('click', toggleFlaps);
-            document.getElementById('btn-gear').addEventListener('click', toggleGear);
-            document.getElementById('btn-spoilers').addEventListener('click', toggleSpoilers);
-            document.getElementById('btn-toggle-assist').addEventListener('click', toggleAssist);
-            document.getElementById('btn-toggle-view').addEventListener('click', toggleCameraView);
-            document.getElementById('btn-toggle-sound').addEventListener('click', async (e) => {
-                await soundEngine.init();
-                const muted = soundEngine.toggleMute();
-                e.currentTarget.textContent = muted ? '🔇' : '🔊';
-            });
-
-            // Hold-action Throttle & Brake Buttons
-            const bindHoldButton = (id, keyName) => {
-                const el = document.getElementById(id);
-                if (!el) return;
-                const setVal = (v) => { touchCtrl[keyName] = v; };
-                el.addEventListener('mousedown', () => setVal(true));
-                el.addEventListener('mouseup', () => setVal(false));
-                el.addEventListener('mouseleave', () => setVal(false));
-                el.addEventListener('touchstart', (e) => { e.preventDefault(); setVal(true); }, { passive: false });
-                el.addEventListener('touchend', () => setVal(false));
-                el.addEventListener('touchcancel', () => setVal(false));
-            };
-            bindHoldButton('btn-thr-up', 'throttleUp');
-            bindHoldButton('btn-thr-down', 'throttleDown');
-            bindHoldButton('btn-brake', 'brake');
-
-            // Touch / Mouse Yoke Pad
-            document.querySelectorAll('.ctrl-pad').forEach(btn => {
-                const ctrlName = btn.dataset.ctrl;
-                if (!ctrlName) return;
-                const setCtrl = (v) => { touchCtrl[ctrlName] = v; };
-                btn.addEventListener('mousedown', () => setCtrl(true));
-                btn.addEventListener('mouseup', () => setCtrl(false));
-                btn.addEventListener('mouseleave', () => setCtrl(false));
-                btn.addEventListener('touchstart', (e) => { e.preventDefault(); setCtrl(true); }, { passive: false });
-                btn.addEventListener('touchend', () => setCtrl(false));
-                btn.addEventListener('touchcancel', () => setCtrl(false));
-            });
-
-            // Keyboard Controls
-            window.addEventListener('keydown', (e) => {
-                if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {
-                    e.preventDefault();
-                }
-                keys[e.code] = true;
-
-                if (e.repeat || state.mode !== 'PLAYING') return;
-                if (e.code === 'KeyE') toggleEngine();
-                else if (e.code === 'KeyF') cycleAutopilot();
-                else if (e.code === 'KeyG') toggleLandingAssist();
-                else if (e.code === 'KeyC') toggleFlaps();
-                else if (e.code === 'KeyL') toggleGear();
-                else if (e.code === 'KeyX') toggleSpoilers();
-                else if (e.code === 'KeyZ') toggleAssist();
-                else if (e.code === 'KeyV') toggleCameraView();
-            });
-
-            window.addEventListener('keyup', (e) => {
-                keys[e.code] = false;
-            });
-        }
+        document.querySelectorAll('.ctrl-pad').forEach(btn => {
+            const ctrlKey = btn.getAttribute('data-ctrl');
+            bindHoldButton(btn, () => { touchCtrl[ctrlKey] = true; }, () => { touchCtrl[ctrlKey] = false; });
+        });
 
         // ==========================================
-        // 14. MAIN ANIMATION LOOP & INITIALIZATION
+        // 13. MAIN RENDER & SIMULATION LOOP
         // ==========================================
         let lastFrameTime = performance.now();
 
-        function animate(now = performance.now()) {
-            requestAnimationFrame(animate);
-            const dt = Math.min(0.05, Math.max(0.001, (now - lastFrameTime) / 1000));
+        function animateLoop(now) {
+            requestAnimationFrame(animateLoop);
+            const rawDt = (now - lastFrameTime) / 1000;
             lastFrameTime = now;
-
-            // Animate Wind Turbines & Hot Air Balloons
-            animatedWorldItems.turbines.forEach(rotor => {
-                rotor.rotation.z += (0.8 + state.windSpeedMs * 0.15) * dt;
-            });
-            animatedWorldItems.balloons.forEach(b => {
-                b.mesh.position.y = b.baseY + Math.sin(now * 0.001 + b.phase) * 6;
-            });
-            if (animatedWorldItems.windsock) {
-                const windAngleRad = THREE.MathUtils.degToRad(state.windDirDeg);
-                const flutter = Math.sin(now * 0.008) * (0.08 + state.windSpeedMs * 0.012);
-                animatedWorldItems.windsock.rotation.y = -windAngleRad + Math.PI / 2 + flutter;
-                const droop = Math.max(0, 0.55 - state.windSpeedMs * 0.035);
-                animatedWorldItems.windsock.rotation.z = Math.PI / 2 - droop;
-            }
-
-            // Storm Rain & Occasional Lightning Flash
-            if (animatedWorldItems.rainPoints) {
-                animatedWorldItems.rainPoints.position.set(state.pos.x, Math.max(0, state.pos.y - 40), state.pos.z);
-                const posArr = animatedWorldItems.rainPoints.geometry.attributes.position.array;
-                for (let i = 1; i < posArr.length; i += 3) {
-                    posArr[i] -= 140 * dt;
-                    if (posArr[i] < -40) posArr[i] = 220;
-                }
-                animatedWorldItems.rainPoints.geometry.attributes.position.needsUpdate = true;
-
-                if (Math.random() < 0.003) {
-                    state.lightningFlash = 1.0;
-                }
-                if (state.lightningFlash > 0) {
-                    sunLight.intensity = 2.6 * state.lightningFlash;
-                    state.lightningFlash = Math.max(0, state.lightningFlash - dt * 4.5);
-                } else {
-                    sunLight.intensity = 0.45;
-                }
-            }
+            const dt = Math.min(0.05, Math.max(0.001, rawDt));
 
             updatePhysics(dt);
-            updateHUD();
+            updateWorldAnimations(dt);
             updateCamera(dt);
+
+            if (state.mode === 'PLAYING') {
+                updateHUD();
+            }
 
             renderer.render(scene, camera);
         }
 
-        function bootSimulator() {
+        window.onload = function () {
             syncViewportSize();
-            buildAircraftModel(state.planeId);
             generateWorld();
-            state.pos.set(0, AIRPORT_ELEVATION, state.startRunway.length / 2 - 45);
+            buildAircraftModel(state.planeId);
+            state.pos.set(0, AIRPORT_ELEVATION, state.startRunway.length * 0.42);
             aircraftGroup.position.copy(state.pos);
-            initEventListeners();
             lastFrameTime = performance.now();
-            animate(lastFrameTime);
-        }
-
-        if (document.readyState === 'complete') {
-            bootSimulator();
-        } else {
-            window.addEventListener('load', bootSimulator);
-        }
+            requestAnimationFrame(animateLoop);
+        };
     </script>
 </body>
 </html>
